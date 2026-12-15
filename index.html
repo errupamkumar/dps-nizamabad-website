@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Delhi Public School Nizamabad | Admissions Open 2027-28</title>
+  <meta name="description" content="The Delhi Public School Nizamabad (Under the AEGIS of D.P.S.E) — Admissions Open 2027-28. Smart Computer Labs, Mini Golf Course, Skating Rink, Arts & Music, and Modern Classrooms." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    // Apply saved theme immediately before first paint to prevent FOUC
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('dps_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dps: {
+              green: '#006B38',
+              greenDark: '#004E29',
+              greenLight: '#E6F4EC',
+              emerald: '#10B981',
+              navy: '#1B2452',
+              navyDark: '#0B1120',
+              gold: '#F7D117',
+              goldDark: '#D4AF00',
+              red: '#DC2626',
+              sky: '#EBF6FC'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Noto Sans Devanagari', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="antialiased bg-white text-slate-800 dark:bg-dps-navyDark dark:text-slate-100 selection:bg-dps-gold selection:text-dps-navy">
+
+  <!-- Top Utility Contact & Live Circulars Bar -->
+  <div class="bg-dps-green dark:bg-[#003D20] text-white text-xs sm:text-sm border-b border-dps-gold/30">
+    <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 font-medium">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-dps-gold shrink-0"></i>
+          <span data-i18n="utility.location">Nizamabad, Telangana</span>
+        </span>
+        <a href="tel:+919876543210" class="inline-flex items-center gap-1.5 hover:text-dps-gold transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-dps-gold shrink-0"></i>
+          <span data-i18n="utility.phone">+91 98765 43210 / 98765 43211</span>
+        </a>
+        <a href="mailto:admissions@dpsnizamabad.edu.in" class="hidden sm:inline-flex items-center gap-1.5 hover:text-dps-gold transition-colors">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-dps-gold shrink-0"></i>
+          <span data-i18n="utility.email">admissions@dpsnizamabad.edu.in</span>
+        </a>
+      </div>
+
+      <!-- Rotating Circular Ticker -->
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center gap-1.5 bg-white/15 text-dps-gold font-bold text-[11px] uppercase tracking-wider px-2 py-0.5 rounded shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-dps-gold animate-pulse"></span>
+          <span data-i18n="utility.tickerLabel">Campus Updates</span>
+        </span>
+        <p id="notice-ticker" class="ticker-fade text-xs text-white/95 font-medium truncate">
+          Admissions Open for 2027-28 (Nursery to Grade XII) — Priority Registration Active
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-dps-navyDark/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm transition-colors">
+    <div class="w-full px-3 sm:px-6 lg:px-10 xl:px-14">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-4">
+        <!-- Brand Logo & Name -->
+        <a href="#home" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink-0">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-white border border-slate-200 dark:border-slate-700 shadow-sm p-1 flex items-center justify-center shrink-0 group-hover:border-dps-green dark:group-hover:border-dps-emerald transition-colors">
+            <img src="assets/img/logo.svg" alt="The Delhi Public School Nizamabad Crest Logo" class="w-full h-full object-contain" />
+          </div>
+          <div class="min-w-0">
+            <span data-i18n="brand.the" class="block text-[10px] font-bold tracking-widest uppercase text-dps-green dark:text-dps-emerald">The</span>
+            <span data-i18n="brand.name" class="block font-serif-display font-extrabold text-xs sm:text-base lg:text-lg text-dps-navy dark:text-white leading-tight truncate">
+              DELHI PUBLIC SCHOOL NIZAMABAD
+            </span>
+            <span data-i18n="brand.aegis" class="hidden md:block text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">
+              Under the AEGIS of Delhi Public Secondary Education Organization
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-5 2xl:gap-7 text-sm font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap" aria-label="Main Navigation">
+          <a href="#home" data-nav-link="home" data-i18n="nav.home" class="nav-link hover:text-dps-green dark:hover:text-dps-emerald transition-colors">Home</a>
+          <a href="#about" data-nav-link="about" data-i18n="nav.about" class="nav-link hover:text-dps-green dark:hover:text-dps-emerald transition-colors">About</a>
+          <a href="#facilities" data-nav-link="facilities" data-i18n="nav.facilities" class="nav-link hover:text-dps-green dark:hover:text-dps-emerald transition-colors">Facilities</a>
+          <a href="#academics" data-nav-link="academics" data-i18n="nav.academics" class="nav-link hover:text-dps-green dark:hover:text-dps-emerald transition-colors">Academics</a>
+          <a href="#gallery" data-nav-link="gallery" data-i18n="nav.gallery" class="nav-link hover:text-dps-green dark:hover:text-dps-emerald transition-colors">Campus Life</a>
+          <a href="#admissions" data-nav-link="admissions" data-i18n="nav.admissions" class="nav-link hover:text-dps-green dark:hover:text-dps-emerald transition-colors">Admissions</a>
+        </nav>
+
+        <!-- Controls: Language Switcher + Dark/Light Toggle + CTA + Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Language Toggle -->
+          <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-dps-green dark:hover:border-dps-emerald text-xs sm:text-sm font-bold text-dps-navy dark:text-white transition-all" aria-label="Switch Language">
+            <i data-lucide="languages" class="w-4 h-4 text-dps-green dark:text-dps-emerald"></i>
+            <span id="lang-toggle-label">हिन्दी</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" type="button" class="p-2 sm:px-3 sm:py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-dps-green dark:hover:border-dps-gold text-dps-navy dark:text-dps-gold transition-all inline-flex items-center gap-1.5" aria-label="Toggle Dark/Light Theme">
+            <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <span id="theme-toggle-text" class="hidden md:inline text-xs font-semibold text-slate-700 dark:text-slate-200">Dark Mode</span>
+          </button>
+
+          <!-- Primary CTA -->
+          <a href="#admissions" class="hidden sm:inline-flex items-center gap-2 bg-dps-green hover:bg-dps-greenDark dark:bg-dps-emerald dark:hover:bg-emerald-600 text-white dark:text-slate-950 text-sm font-bold px-4 py-2.5 rounded-lg shadow-sm transition-all">
+            <span data-i18n="nav.applyCta">Apply 2027-28</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-dps-navy dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-col space-y-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <a href="#home" data-i18n="nav.home" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-dps-greenLight dark:hover:bg-slate-800 hover:text-dps-green dark:hover:text-dps-emerald">Home</a>
+          <a href="#about" data-i18n="nav.about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-dps-greenLight dark:hover:bg-slate-800 hover:text-dps-green dark:hover:text-dps-emerald">About</a>
+          <a href="#facilities" data-i18n="nav.facilities" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-dps-greenLight dark:hover:bg-slate-800 hover:text-dps-green dark:hover:text-dps-emerald">Facilities</a>
+          <a href="#academics" data-i18n="nav.academics" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-dps-greenLight dark:hover:bg-slate-800 hover:text-dps-green dark:hover:text-dps-emerald">Academics</a>
+          <a href="#gallery" data-i18n="nav.gallery" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-dps-greenLight dark:hover:bg-slate-800 hover:text-dps-green dark:hover:text-dps-emerald">Campus Life</a>
+          <a href="#admissions" data-i18n="nav.applyCta" class="mobile-nav-link px-3 py-2.5 rounded-lg bg-dps-green dark:bg-dps-emerald text-white dark:text-slate-950 text-center mt-2 font-bold">Apply 2027-28</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Full-Bleed Photorealistic Background Carousel -->
+    <section id="home" class="relative min-h-[640px] lg:min-h-[700px] flex items-center overflow-hidden bg-dps-navyDark">
+      <!-- Background Carousel Slides Layer -->
+      <div id="hero-bg-carousel" class="absolute inset-0 z-0" aria-hidden="true">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <!-- Contrast Scrim Overlay -->
+      <div class="hero-scrim-light absolute inset-0 z-10 pointer-events-none"></div>
+
+      <!-- Subtle Gold Accent Line -->
+      <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-dps-green via-dps-gold to-dps-green z-20"></div>
+
+      <!-- Hero Foreground Content -->
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-14 lg:py-20 relative z-20">
+        <div class="grid lg:grid-cols-12 gap-10 xl:gap-12 items-center">
+          <!-- Left: Institutional Hero Copy -->
+          <div class="lg:col-span-7 space-y-6 text-white">
+            <div class="inline-flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 bg-dps-green border border-white/20 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full shadow-lg">
+                <i data-lucide="sparkles" class="w-4 h-4 text-dps-gold"></i>
+                <span data-i18n="hero.pillOpen">ADMISSIONS OPEN 2027-28</span>
+              </span>
+              <button id="hero-promo-btn" type="button" class="inline-flex items-center gap-1.5 bg-dps-gold hover:bg-yellow-300 text-dps-navy text-xs font-extrabold tracking-wide uppercase px-3 py-1.5 rounded-full shadow-lg transition-transform hover:scale-105 cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-dps-red animate-ping"></span>
+                <span data-i18n="hero.pillSoon">Priority Registration</span>
+              </button>
+            </div>
+
+            <div>
+              <p data-i18n="brand.motto" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-dps-gold mb-2">
+                D.P.S.E &bull; Learn to Serve &bull; Grow Your Mind
+              </p>
+              <h1 class="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-white drop-shadow-sm">
+                <span data-i18n="hero.titleStart">The Delhi Public School</span>
+                <span data-i18n="hero.titleAccent" class="block sm:inline text-dps-gold"> Nizamabad</span>
+              </h1>
+              <p data-i18n="brand.aegis" class="mt-3 text-sm sm:text-base text-slate-200 font-medium">
+                Under the AEGIS of Delhi Public Secondary Education Organization
+              </p>
+            </div>
+
+            <blockquote data-i18n="hero.quote" class="border-l-4 border-dps-gold pl-4 py-1 italic font-serif-display text-lg sm:text-xl text-white/95">
+              “Give your child the perfect start to a Bright &amp; Successful Future”
+            </blockquote>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#admissions" class="inline-flex items-center gap-2.5 bg-dps-gold hover:bg-yellow-300 text-dps-navy font-bold px-6 py-3.5 rounded-xl shadow-xl transition-all hover:scale-[1.02]">
+                <span data-i18n="hero.ctaPrimary">Register Interest Now</span>
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              </a>
+              <a href="#facilities" class="inline-flex items-center gap-2.5 bg-white/12 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 font-semibold px-6 py-3.5 rounded-xl shadow-lg transition-all">
+                <span data-i18n="hero.ctaSecondary">Explore Campus Tour</span>
+                <i data-lucide="compass" class="w-4 h-4 text-dps-gold"></i>
+              </a>
+            </div>
+
+            <!-- 6 Signature Facility Pills -->
+            <div class="pt-3">
+              <p data-i18n="hero.highlightsTitle" class="text-[11px] font-bold uppercase tracking-widest text-slate-300 mb-3">
+                Signature Campus Highlights
+              </p>
+              <div id="hero-pills-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Hero Carousel Control & Preview Card -->
+          <div class="lg:col-span-5 flex flex-col justify-end items-stretch lg:items-end">
+            <div class="w-full max-w-md lg:max-w-lg xl:max-w-xl bg-white/10 dark:bg-slate-900/60 backdrop-blur-xl border border-white/20 rounded-2xl p-5 sm:p-6 text-white shadow-2xl space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span id="hero-slide-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-dps-gold text-dps-navy px-2.5 py-1 rounded-full">
+                  Lush Green Campus
+                </span>
+                <span id="hero-slide-counter" class="text-xs font-mono font-semibold text-white/80">01 / 04</span>
+              </div>
+
+              <div id="hero-preview-stack" class="relative rounded-xl overflow-hidden aspect-[16/9] border border-white/20 shadow-inner bg-slate-900">
+                <img src="assets/img/campus-hero.jpg" alt="Campus Highlight" class="w-full h-full object-cover" />
+              </div>
+
+              <div class="space-y-1.5">
+                <h2 id="hero-slide-title" class="font-serif-display text-xl font-bold text-white">
+                  Holistic Learning Environment
+                </h2>
+                <p id="hero-slide-subtitle" class="text-xs sm:text-sm text-slate-200 leading-relaxed min-h-[2.5rem]">
+                  Inspiring architecture, manicured lawns, and value-driven student life in Nizamabad.
+                </p>
+              </div>
+
+              <!-- Carousel Controls + Progress -->
+              <div class="pt-2 space-y-3">
+                <div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+                  <div id="hero-progress-bar" class="h-full bg-dps-gold rounded-full slide-progress-active"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div id="hero-dots" class="flex items-center gap-2" role="tablist" aria-label="Hero Slides">
+                    <!-- Populated dynamically -->
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button id="hero-prev-btn" type="button" class="w-9 h-9 rounded-lg bg-white/15 hover:bg-dps-gold hover:text-dps-navy flex items-center justify-center transition-colors" aria-label="Previous slide">
+                      <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button id="hero-next-btn" type="button" class="w-9 h-9 rounded-lg bg-white/15 hover:bg-dps-gold hover:text-dps-navy flex items-center justify-center transition-colors" aria-label="Next slide">
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Institutional Key Stats Band -->
+    <section class="relative z-30 -mt-8 px-4 sm:px-6 lg:px-10 xl:px-14">
+      <div class="w-full">
+        <div id="stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Principal's Desk Section -->
+    <section id="about" class="py-16 lg:py-24 bg-white dark:bg-dps-navyDark transition-colors">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left: Crest Card + Principal's Desk -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="p-6 sm:p-8 rounded-2xl bg-dps-sky dark:bg-slate-900 border border-dps-green/15 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+              <div class="w-32 h-32 rounded-2xl bg-white p-2.5 shadow-md border border-slate-100 mb-4 flex items-center justify-center">
+                <img src="assets/img/logo.svg" alt="D.P.S.E Official Crest" class="w-full h-full object-contain" />
+              </div>
+              <span data-i18n="about.crestLabel" class="text-xs font-bold uppercase tracking-widest text-dps-navy dark:text-dps-gold">
+                D.P.S.E Official Motto
+              </span>
+              <span data-i18n="brand.mottoShort" class="font-serif-display font-bold text-dps-green dark:text-dps-emerald text-xl mt-1">
+                Learn to Serve &bull; Grow Your Mind
+              </span>
+            </div>
+
+            <!-- Principal's Message Card -->
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-dps-navy to-[#12183A] dark:from-slate-900 dark:to-slate-800 text-white border border-dps-navy/20 dark:border-slate-700 shadow-lg space-y-3">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-dps-gold text-dps-navy px-2.5 py-1 rounded-full">
+                <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+                <span data-i18n="about.principalBadge">From the Principal’s Desk</span>
+              </span>
+              <p data-i18n="about.principalQuote" class="font-serif-display italic text-base leading-relaxed text-slate-100">
+                “Every child carries unique potential. Our mission at DPS Nizamabad is to ignite curiosity in the classroom, resilience on the field, and empathy in everyday life.”
+              </p>
+              <div class="pt-2 border-t border-white/15">
+                <p data-i18n="about.principalName" class="text-sm font-bold text-dps-gold">Academic Leadership Team</p>
+                <p data-i18n="about.principalRole" class="text-xs text-slate-300">The Delhi Public School Nizamabad (D.P.S.E)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Institutional Story & Core Pillars -->
+          <div class="lg:col-span-7 space-y-6 lg:pt-2">
+            <span data-i18n="about.badge" class="inline-block text-xs font-bold uppercase tracking-widest text-dps-green dark:text-dps-emerald bg-dps-greenLight dark:bg-emerald-950/60 border border-dps-green/15 dark:border-emerald-800/60 px-3 py-1 rounded-full">
+              About Our Institution
+            </span>
+            <h2 data-i18n="about.heading" class="font-serif-display text-3xl sm:text-4xl font-bold text-dps-navy dark:text-white leading-tight">
+              Nurturing Curious Minds &amp; Confident Leaders in Nizamabad
+            </h2>
+            <p data-i18n="about.body" class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+              Operating under the AEGIS of the Delhi Public Secondary Education Organization (D.P.S.E), The Delhi Public School Nizamabad blends academic rigor with character building, digital fluency, and world-class co-curricular exposure.
+            </p>
+
+            <div id="about-cards-grid" class="grid sm:grid-cols-3 gap-4 pt-2">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Interactive Mini Campus Preview Banner -->
+            <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md h-52 sm:h-60 group">
+              <img src="assets/img/campus-hero.jpg" alt="DPS Nizamabad Campus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-dps-navy/85 via-dps-navy/20 to-transparent flex items-end p-5">
+                <div class="flex items-center justify-between w-full gap-4">
+                  <p class="text-white font-semibold text-sm sm:text-base" data-i18n="utility.location">Nizamabad, Telangana</p>
+                  <a href="#admissions" class="inline-flex items-center gap-1.5 bg-dps-gold text-dps-navy text-xs font-bold px-3.5 py-2 rounded-lg shadow hover:bg-yellow-300 transition-colors shrink-0">
+                    <span data-i18n="facilities.modalCta">Schedule Campus Visit</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Showcase (Filterable Cards + Detail Modal) -->
+    <section id="facilities" class="py-16 lg:py-24 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800 transition-colors">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl space-y-2">
+            <span data-i18n="facilities.badge" class="inline-block text-xs font-bold uppercase tracking-widest text-dps-green dark:text-dps-emerald bg-dps-greenLight dark:bg-emerald-950/60 px-3 py-1 rounded-full">
+              Campus Infrastructure
+            </span>
+            <h2 data-i18n="facilities.heading" class="font-serif-display text-3xl sm:text-4xl font-bold text-dps-navy dark:text-white">
+              World-Class Facilities for All-Round Growth
+            </h2>
+            <p data-i18n="facilities.subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Filter by category or explore each facility in detail with our interactive campus showcase.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="facility-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Facility Categories">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Facility Cards Grid -->
+        <div id="facilities-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Wings Switcher -->
+    <section id="academics" class="py-16 lg:py-24 bg-white dark:bg-dps-navyDark transition-colors">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+          <span data-i18n="academics.badge" class="inline-block text-xs font-bold uppercase tracking-widest text-dps-green dark:text-dps-emerald bg-dps-greenLight dark:bg-emerald-950/60 px-3 py-1 rounded-full">
+            Academic Excellence
+          </span>
+          <h2 data-i18n="academics.heading" class="font-serif-display text-3xl sm:text-4xl font-bold text-dps-navy dark:text-white">
+            Structured Learning Across Every Stage
+          </h2>
+          <p data-i18n="academics.subtitle" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
+            Explore how our curriculum adapts to each developmental milestone from foundational years to senior secondary readiness.
+          </p>
+        </div>
+
+        <div class="bg-dps-sky/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-8 shadow-sm">
+          <div id="academic-tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" role="tablist">
+            <!-- Populated dynamically -->
+          </div>
+          <div id="academic-panel" class="bg-white dark:bg-slate-950/70 rounded-xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campus Life Gallery -->
+    <section id="gallery" class="py-16 lg:py-24 bg-dps-navy dark:bg-[#060A14] text-white border-t border-white/10">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span data-i18n="gallery.badge" class="inline-block text-xs font-bold uppercase tracking-widest text-dps-navy bg-dps-gold px-3 py-1 rounded-full mb-2">
+              Campus Glimpses
+            </span>
+            <h2 data-i18n="gallery.heading" class="font-serif-display text-3xl sm:text-4xl font-bold text-white">
+              Life at DPS Nizamabad
+            </h2>
+          </div>
+          <p data-i18n="gallery.subtitle" class="text-sm text-slate-300">
+            Click any photograph to open the full-screen immersive campus viewer.
+          </p>
+        </div>
+
+        <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary Background Carousel: Community Voices & Parent Testimonials -->
+    <section id="testimonials" class="relative py-20 lg:py-28 overflow-hidden bg-slate-950 text-white">
+      <!-- Dynamic Crossfading Background Carousel -->
+      <div id="testimonials-bg-carousel" class="absolute inset-0 z-0" aria-hidden="true">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="absolute inset-0 z-10 bg-gradient-to-r from-dps-navyDark/90 via-dps-navy/85 to-dps-greenDark/80 backdrop-blur-[2px]"></div>
+
+      <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 relative z-20">
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+          <span data-i18n="testimonials.badge" class="inline-block text-xs font-bold uppercase tracking-widest text-dps-navy bg-dps-gold px-3 py-1 rounded-full">
+            Community Voices
+          </span>
+          <h2 data-i18n="testimonials.heading" class="font-serif-display text-3xl sm:text-4xl font-bold text-white">
+            Trusted by Nizamabad Families
+          </h2>
+          <p data-i18n="testimonials.subtitle" class="text-sm sm:text-base text-slate-200">
+            What parents appreciate most about our campus culture, safety, and academic care.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 sm:p-10 shadow-2xl">
+          <div class="flex justify-center mb-4">
+            <span class="w-12 h-12 rounded-full bg-dps-gold text-dps-navy flex items-center justify-center shadow-lg">
+              <i data-lucide="message-square-quote" class="w-6 h-6"></i>
+            </span>
+          </div>
+          <blockquote id="testimonial-quote" class="font-serif-display italic text-lg sm:text-2xl text-center text-white leading-relaxed min-h-[5.5rem] flex items-center justify-center">
+            <!-- Populated dynamically -->
+          </blockquote>
+          <div class="mt-6 text-center">
+            <p id="testimonial-name" class="font-bold text-dps-gold text-base"></p>
+            <p id="testimonial-relation" class="text-xs sm:text-sm text-slate-300 mt-0.5"></p>
+          </div>
+
+          <div class="mt-8 flex items-center justify-center gap-4">
+            <button id="testimonial-prev" type="button" class="w-10 h-10 rounded-full bg-white/15 hover:bg-dps-gold hover:text-dps-navy flex items-center justify-center transition-colors" aria-label="Previous testimonial">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <div id="testimonial-dots" class="flex items-center gap-2"></div>
+            <button id="testimonial-next" type="button" class="w-10 h-10 rounded-full bg-white/15 hover:bg-dps-gold hover:text-dps-navy flex items-center justify-center transition-colors" aria-label="Next testimonial">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admissions 2027-28, FAQs & Interactive Enquiry Form -->
+    <section id="admissions" class="py-16 lg:py-24 bg-dps-sky/60 dark:bg-slate-900/70 transition-colors">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Admission Steps + FAQ Accordion -->
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-3">
+              <span data-i18n="admissions.badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-white bg-dps-red px-3 py-1 rounded-full">
+                Admissions 2027-28 &bull; Priority Registration
+              </span>
+              <h2 data-i18n="admissions.heading" class="font-serif-display text-3xl sm:text-4xl font-bold text-dps-navy dark:text-white">
+                Begin Your Child’s Journey With Us
+              </h2>
+              <p data-i18n="admissions.body" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                Submit an early registration enquiry for the 2027–28 academic session. Our admissions desk in Nizamabad will reach out with campus tour slots and registration schedules.
+              </p>
+            </div>
+
+            <div id="admission-steps-list" class="space-y-3.5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Interactive FAQ Accordion -->
+            <div class="pt-2 space-y-3">
+              <h3 data-i18n="admissions.faqsHeading" class="font-serif-display text-xl font-bold text-dps-navy dark:text-white">
+                Quick Admission FAQs
+              </h3>
+              <div id="faqs-list" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Registration Enquiry Form -->
+          <div class="lg:col-span-7 bg-white dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+              <div>
+                <h3 data-i18n="admissions.formTitle" class="font-serif-display text-xl sm:text-2xl font-bold text-dps-navy dark:text-white">
+                  2027-28 Admission Enquiry
+                </h3>
+                <p data-i18n="admissions.formSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Direct response from admissions@dpsnizamabad.edu.in
+                </p>
+              </div>
+              <span data-i18n="admissions.formBadge" class="px-3 py-1 rounded-full bg-dps-gold text-dps-navy text-xs font-bold shadow-sm">
+                Priority Desk
+              </span>
+            </div>
+
+            <form id="enquiry-form" class="space-y-4" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="parent-name" data-i18n="admissions.labels.parent" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Parent / Guardian Name *
+                  </label>
+                  <input id="parent-name" type="text" required placeholder="e.g., Rajeshwar Rao" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-dps-green dark:focus:ring-dps-emerald" />
+                </div>
+                <div>
+                  <label for="student-name" data-i18n="admissions.labels.student" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Student Full Name *
+                  </label>
+                  <input id="student-name" type="text" required placeholder="e.g., Aarav Rao" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-dps-green dark:focus:ring-dps-emerald" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="grade-select" data-i18n="admissions.labels.grade" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Grade Applying For (2027-28) *
+                  </label>
+                  <select id="grade-select" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-dps-green dark:focus:ring-dps-emerald">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+                <div>
+                  <label for="phone-input" data-i18n="admissions.labels.phone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Mobile Number *
+                  </label>
+                  <input id="phone-input" type="tel" required placeholder="+91 98765 XXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-dps-green dark:focus:ring-dps-emerald" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="email-input" data-i18n="admissions.labels.email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Email Address *
+                  </label>
+                  <input id="email-input" type="email" required placeholder="parent@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-dps-green dark:focus:ring-dps-emerald" />
+                </div>
+                <div class="flex items-end pb-0.5">
+                  <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 w-full">
+                    <input id="transport-check" type="checkbox" class="w-4 h-4 accent-dps-green rounded" />
+                    <span data-i18n="admissions.labels.transport" class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                      Require School Transport Facility
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="notes-input" data-i18n="admissions.labels.notes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Questions or Preferred Campus Visit Day (Optional)
+                </label>
+                <textarea id="notes-input" rows="3" placeholder="Let us know if you would like to tour the Mini Golf Course, Skating Rink, or Smart Labs..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-dps-green dark:focus:ring-dps-emerald"></textarea>
+              </div>
+
+              <div id="form-error" class="hidden text-xs font-semibold text-dps-red bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-lg px-3.5 py-2.5"></div>
+
+              <button type="submit" class="w-full bg-dps-green hover:bg-dps-greenDark dark:bg-dps-emerald dark:hover:bg-emerald-600 text-white dark:text-slate-950 font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                <span data-i18n="admissions.labels.submit">Submit Admission Enquiry</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="enquiry-success" class="hidden mt-4 bg-dps-greenLight dark:bg-emerald-950/50 border border-dps-green/30 dark:border-emerald-700/50 rounded-xl p-6 space-y-3">
+              <div class="flex items-center gap-2 text-dps-green dark:text-dps-emerald font-bold text-base">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span data-i18n="admissions.labels.successTitle">Priority Enquiry Recorded!</span>
+              </div>
+              <p id="enquiry-summary" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+              <button id="reset-enquiry-btn" type="button" data-i18n="admissions.labels.resetBtn" class="text-xs font-bold text-dps-navy dark:text-dps-gold underline hover:text-dps-green">
+                Submit another enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official Synchronized Footer -->
+  <footer class="bg-dps-navy dark:bg-[#050811] text-white border-t-4 border-dps-gold">
+    <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-12">
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="assets/img/logo.svg" alt="DPS Nizamabad Logo" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <h3 data-i18n="brand.name" class="font-serif-display font-bold text-lg text-white leading-snug">THE DELHI PUBLIC SCHOOL NIZAMABAD</h3>
+              <p data-i18n="brand.aegis" class="text-xs text-dps-gold font-medium">Under the AEGIS of Delhi Public Secondary Education Organization</p>
+            </div>
+          </div>
+          <p data-i18n="footer.desc" class="text-sm text-slate-300 leading-relaxed">
+            Dedicated to giving every child the perfect start to a bright and successful future through balanced academics, sports, and values.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 data-i18n="footer.quickLinks" class="font-bold text-sm uppercase tracking-wider text-dps-gold">Quick Links</h4>
+          <ul id="footer-links-list" class="space-y-2 text-sm text-slate-300">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h4 data-i18n="footer.contactTitle" class="font-bold text-sm uppercase tracking-wider text-dps-gold">Contact Us</h4>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-dps-gold mt-0.5 shrink-0"></i>
+              <span data-i18n="utility.location">Nizamabad, Telangana</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-dps-gold shrink-0"></i>
+              <a href="tel:+919876543210" data-i18n="utility.phone" class="hover:text-white transition-colors">+91 98765 43210 / 98765 43211</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-dps-gold shrink-0"></i>
+              <a href="mailto:admissions@dpsnizamabad.edu.in" data-i18n="utility.email" class="hover:text-white transition-colors">admissions@dpsnizamabad.edu.in</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-dps-gold shrink-0"></i>
+              <span data-i18n="footer.hours">Mon – Sat: 8:30 AM – 4:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p data-i18n="footer.copyright">&copy; 2026–2027 The Delhi Public School Nizamabad (D.P.S.E). All rights reserved.</p>
+        <p data-i18n="brand.mottoShort" class="text-dps-gold font-semibold">Learn to Serve &bull; Grow Your Mind</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Admissions Promo Trigger -->
+  <button id="reopen-promo-btn" type="button" class="hidden fixed bottom-6 left-6 z-30 inline-flex items-center gap-2 bg-dps-gold hover:bg-yellow-300 text-dps-navy font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl border border-dps-navy/15 hover:scale-105 transition-all" aria-label="View Admissions 2027-28 Promotional Flyer">
+    <span class="w-2 h-2 rounded-full bg-dps-red animate-ping"></span>
+    <span data-i18n="promo.reopenLabel">2027-28 Admissions</span>
+  </button>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="scroll-top-btn" type="button" class="hidden fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-dps-green dark:bg-dps-emerald text-white dark:text-slate-950 shadow-xl hover:scale-110 transition-all flex items-center justify-center" aria-label="Back to top">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- Admissions Promotional Popup Modal -->
+  <div id="promo-popup-modal" class="hidden fixed inset-0 z-50 bg-dps-navy/80 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="promo-modal-title">
+    <div class="promo-pop-in relative bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-dps-gold/40 dark:border-slate-700 my-auto">
+      <button id="close-promo-modal" type="button" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-dps-navy/90 hover:bg-dps-red text-white flex items-center justify-center shadow-lg border border-white/25 transition-colors" aria-label="Close promotional popup">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Promotional Flyer Image (Clean Unobstructed Display) -->
+      <div class="bg-dps-sky dark:bg-slate-950">
+        <img src="assets/img/admissions-promo.jpg" alt="The Delhi Public School Nizamabad — Admissions Open 2027-28, Registration Soon!" class="w-full h-auto max-h-[58vh] object-contain mx-auto block" />
+      </div>
+
+      <!-- Promotional Message & Registration Actions -->
+      <div class="p-4 sm:p-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-i18n="promo.badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-dps-green text-white dark:bg-dps-emerald dark:text-slate-950">
+                Admissions Open 2027-28
+              </span>
+              <span data-i18n="promo.subBadge" class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-dps-red text-white">
+                Registration Soon!
+              </span>
+            </div>
+            <h3 id="promo-modal-title" data-i18n="promo.title" class="font-serif-display text-lg sm:text-xl font-bold text-dps-navy dark:text-white">
+              Priority Registration Open — Nizamabad Campus
+            </h3>
+            <p data-i18n="promo.subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Secure early consideration for Nursery to Grade XII with Smart Labs, Mini Golf, Skating Rink &amp; School Transport.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+          <button id="promo-register-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 bg-dps-gold hover:bg-yellow-300 text-dps-navy font-extrabold text-sm px-5 py-3 rounded-xl shadow-md transition-all hover:scale-[1.01]">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span data-i18n="promo.ctaRegister">Register Now for 2027-28</span>
+          </button>
+          <a id="promo-call-btn" href="tel:+919876543210" class="inline-flex items-center justify-center gap-2 bg-dps-green hover:bg-dps-greenDark dark:bg-dps-emerald dark:hover:bg-emerald-600 text-white dark:text-slate-950 font-bold text-sm px-4 py-3 rounded-xl shadow-sm transition-colors">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span data-i18n="promo.ctaCall">Call +91 98765 43210</span>
+          </a>
+          <button id="promo-dismiss-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-colors">
+            <span data-i18n="promo.ctaClose">Explore Campus</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facility Detail Modal -->
+  <div id="facility-modal" class="hidden fixed inset-0 z-50 bg-dps-navy/75 dark:bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
+      <div class="relative h-56 bg-slate-100 dark:bg-slate-800">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button id="close-facility-modal" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 dark:bg-slate-900/90 text-dps-navy dark:text-white flex items-center justify-center shadow-md hover:scale-105 transition-transform" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-3">
+        <span id="modal-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-dps-greenLight dark:bg-emerald-950 text-dps-green dark:text-dps-emerald"></span>
+        <h3 id="modal-title" class="font-serif-display text-2xl font-bold text-dps-navy dark:text-white"></h3>
+        <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <ul id="modal-points" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-200 pt-1"></ul>
+        <div class="pt-3 flex justify-end">
+          <a href="#admissions" id="modal-enquire-btn" class="inline-flex items-center gap-2 bg-dps-green hover:bg-dps-greenDark dark:bg-dps-emerald dark:text-slate-950 text-white text-sm font-bold px-5 py-2.5 rounded-lg transition-colors">
+            <span data-i18n="facilities.modalCta">Schedule Campus Visit</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal with Prev/Next -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-5xl w-full flex flex-col items-center">
+      <button id="close-lightbox" type="button" class="self-end mb-3 text-white hover:text-dps-gold inline-flex items-center gap-1.5 text-sm font-semibold">
+        <span>ESC</span>
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="relative w-full flex items-center justify-center">
+        <button id="lightbox-prev" type="button" class="absolute left-2 sm:left-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-dps-gold hover:text-dps-navy text-white flex items-center justify-center transition-colors" aria-label="Previous photo">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-xl shadow-2xl bg-black" />
+        <button id="lightbox-next" type="button" class="absolute right-2 sm:right-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-dps-gold hover:text-dps-navy text-white flex items-center justify-center transition-colors" aria-label="Next photo">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="lightbox-caption" class="text-center text-white text-sm sm:text-base font-medium mt-4 max-w-2xl"></p>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

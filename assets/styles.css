@@ -1,0 +1,162 @@
+/* The Delhi Public School Nizamabad — Custom UI/UX & Theme Styles */
+
+:root {
+  --bg-page: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text-main: #0f172a;
+  --dps-green: #006b38;
+  --dps-navy: #1b2452;
+  --dps-gold: #f7d117;
+}
+
+html.dark {
+  --bg-page: #090e1a;
+  --bg-subtle: #0f172a;
+  --text-main: #f1f5f9;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
+}
+
+/* Hero & Background Carousels */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), transform 7s ease-out;
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-scrim-light {
+  background: linear-gradient(
+    105deg,
+    rgba(10, 22, 48, 0.88) 0%,
+    rgba(18, 35, 68, 0.76) 48%,
+    rgba(0, 78, 41, 0.55) 100%
+  );
+}
+
+html.dark .hero-scrim-light {
+  background: linear-gradient(
+    105deg,
+    rgba(6, 10, 22, 0.92) 0%,
+    rgba(11, 18, 36, 0.82) 50%,
+    rgba(0, 56, 30, 0.68) 100%
+  );
+}
+
+/* Secondary Testimonials Background Carousel */
+.testimonial-bg-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 6s ease-out;
+  pointer-events: none;
+}
+
+.testimonial-bg-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Smooth Progress Bar for Hero Carousel */
+@keyframes slideProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.slide-progress-active {
+  animation: slideProgress 6s linear forwards;
+}
+
+.slide-progress-paused {
+  animation-play-state: paused !important;
+}
+
+/* Card Micro-Interactions */
+.card-elevate {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card-elevate:hover {
+  transform: translateY(-4px);
+}
+
+/* Ticker fade */
+.ticker-fade {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Accordion Smooth Transition */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.faq-item.is-open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-chevron {
+  transition: transform 0.25s ease;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 107, 56, 0.35);
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.4);
+}
+
+/* Promotional Modal Entrance */
+@keyframes promoPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.promo-pop-in {
+  animation: promoPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

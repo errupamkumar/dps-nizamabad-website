@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="The Delhi Public School Nizamabad D.P.S.E Official Crest">
+  <defs>
+    <linearGradient id="dpsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="50%" stop-color="#F7D117" />
+      <stop offset="100%" stop-color="#CA8A04" />
+    </linearGradient>
+    <linearGradient id="dpsGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#008546" />
+      <stop offset="100%" stop-color="#00522B" />
+    </linearGradient>
+    <linearGradient id="dpsNavy" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#24316B" />
+      <stop offset="100%" stop-color="#131B3F" />
+    </linearGradient>
+    <path id="topArc" d="M 38,120 A 82,82 0 1,1 202,120" />
+    <path id="bottomArc" d="M 34,126 A 86,86 0 0,0 206,126" />
+  </defs>
+
+  <!-- Outer Seal -->
+  <circle cx="120" cy="120" r="114" fill="url(#dpsNavy)" stroke="url(#dpsGold)" stroke-width="5" />
+  <circle cx="120" cy="120" r="103" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5" />
+  <circle cx="120" cy="120" r="70" fill="#FFFFFF" stroke="url(#dpsGold)" stroke-width="3.5" />
+
+  <!-- Circular Seal Typography -->
+  <text fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="700" letter-spacing="1.4">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">THE DELHI PUBLIC SCHOOL</textPath>
+  </text>
+  <text fill="#F7D117" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="800" letter-spacing="2.2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">NIZAMABAD • D.P.S.E</textPath>
+  </text>
+
+  <!-- Gold Laurel Accent Dots -->
+  <circle cx="35" cy="118" r="3" fill="#F7D117" />
+  <circle cx="205" cy="118" r="3" fill="#F7D117" />
+
+  <!-- Inner Heraldic Shield -->
+  <path d="M74 72 H166 V122 C166 154 120 175 120 175 C120 175 74 154 74 122 Z" fill="url(#dpsGreen)" stroke="url(#dpsNavy)" stroke-width="3" />
+  <path d="M80 78 H160 V120 C160 147 120 166 120 166 C120 166 80 147 80 120 Z" fill="none" stroke="url(#dpsGold)" stroke-width="1.5" stroke-opacity="0.85" />
+
+  <!-- Torch of Knowledge -->
+  <path d="M120 84 C126 91 127 98 120 103 C113 98 114 91 120 84 Z" fill="#F7D117" />
+  <path d="M120 88 C123 92 123.5 96 120 99 C116.5 96 117 92 120 88 Z" fill="#FFFFFF" />
+  <rect x="117.5" y="103" width="5" height="16" rx="1.5" fill="url(#dpsGold)" />
+  <path d="M113 103 H127 L125 107 H115 Z" fill="#FDE047" />
+
+  <!-- Open Book -->
+  <path d="M90 123 C101 118 112 119 120 125 C128 119 139 118 150 123 V143 C139 138 128 139 120 145 C112 139 101 138 90 143 Z" fill="#FFFFFF" stroke="#1B2452" stroke-width="1.8" stroke-linejoin="round" />
+  <line x1="120" y1="125" x2="120" y2="145" stroke="#1B2452" stroke-width="1.8" />
+  <line x1="96" y1="128" x2="113" y2="128" stroke="#006B38" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="96" y1="134" x2="113" y2="134" stroke="#006B38" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="127" y1="128" x2="144" y2="128" stroke="#006B38" stroke-width="1.4" stroke-linecap="round" />
+  <line x1="127" y1="134" x2="144" y2="134" stroke="#006B38" stroke-width="1.4" stroke-linecap="round" />
+
+  <!-- Motto Ribbon -->
+  <path d="M44 166 H196 L188 181 H52 Z" fill="url(#dpsGold)" stroke="#1B2452" stroke-width="2" stroke-linejoin="round" />
+  <text x="120" y="177" text-anchor="middle" fill="#1B2452" font-family="Arial, Helvetica, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.5">LEARN TO SERVE • GROW YOUR MIND</text>
+</svg>
