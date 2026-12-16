@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # The Delhi Public School Nizamabad — Official Website
 
 Responsive, bilingual (English / हिन्दी), light-and-dark-theme web experience for **The Delhi Public School Nizamabad** (*Under the AEGIS of Delhi Public Secondary Education Organization — D.P.S.E*).
@@ -47,3 +48,7 @@ python -m http.server 8765 --bind 127.0.0.1
 ```
 
 Then open `http://127.0.0.1:8765/index.html` in your browser.
+=======
+# dps-nizamabad-website
+Static website for The Delhi Public School Nizamabad (D.P.S.E) - Admissions Open 2027-28
+>>>>>>> 0e53c55a2d39610a4a5d175a42daf25fb462ac32
