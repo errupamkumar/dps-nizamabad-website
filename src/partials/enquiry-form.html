@@ -1,0 +1,89 @@
+<form class="enquiry" id="{{id}}" data-module="enquiry-form" novalidate
+      data-endpoint="{{site.formEndpoint}}" data-whatsapp="{{site.whatsapp}}" data-email="{{site.email}}"
+      aria-labelledby="{{id}}-title">
+  <div class="enquiry__head">
+    <h2 class="enquiry__title" id="{{id}}-title">Admission enquiry {{site.sessionDisplay}}</h2>
+    <p class="enquiry__intro">Tell us about your child. The admissions office will call you back, and you will hear from us first when registration opens.</p>
+  </div>
+
+  <div class="enquiry__fields">
+    <div class="field">
+      <label for="{{id}}-parent">Parent or guardian name <span class="field__req">(required)</span></label>
+      <input id="{{id}}-parent" name="parentName" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="{{id}}-parent-error">
+      <p class="field__error" id="{{id}}-parent-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="{{id}}-phone">Mobile number <span class="field__req">(required)</span></label>
+      <input id="{{id}}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" aria-describedby="{{id}}-phone-hint {{id}}-phone-error">
+      <p class="field__hint" id="{{id}}-phone-hint">10-digit Indian mobile number</p>
+      <p class="field__error" id="{{id}}-phone-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="{{id}}-email">Email <span class="field__opt">(optional)</span></label>
+      <input id="{{id}}-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="{{id}}-email-error">
+      <p class="field__error" id="{{id}}-email-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="{{id}}-child">Child's name <span class="field__req">(required)</span></label>
+      <input id="{{id}}-child" name="childName" type="text" required minlength="2" maxlength="80" aria-describedby="{{id}}-child-error">
+      <p class="field__error" id="{{id}}-child-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="{{id}}-grade">Class applying for <span class="field__req">(required)</span></label>
+      <div class="field__select">
+        <select id="{{id}}-grade" name="grade" required aria-describedby="{{id}}-grade-error">
+          <option value="">Choose a class</option>
+          <optgroup label="Pre-primary">
+            <option>Nursery</option><option>LKG</option><option>UKG</option>
+          </optgroup>
+          <optgroup label="Primary">
+            <option>Grade I</option><option>Grade II</option><option>Grade III</option><option>Grade IV</option><option>Grade V</option>
+          </optgroup>
+          <optgroup label="Middle">
+            <option>Grade VI</option><option>Grade VII</option><option>Grade VIII</option>
+          </optgroup>
+          <optgroup label="Secondary and senior secondary">
+            <option>Grade IX</option><option>Grade X</option><option>Grade XI</option><option>Grade XII</option>
+          </optgroup>
+        </select>
+        {{icon:chevron-down}}
+      </div>
+      <p class="field__error" id="{{id}}-grade-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="{{id}}-dob">Child's date of birth <span class="field__opt">(optional)</span></label>
+      <input id="{{id}}-dob" name="dob" type="date" min="2005-01-01" max="2025-12-31" aria-describedby="{{id}}-dob-error">
+      <p class="field__error" id="{{id}}-dob-error" hidden></p>
+    </div>
+
+    <div class="field field--wide">
+      <label for="{{id}}-message">Anything you'd like us to know <span class="field__opt">(optional)</span></label>
+      <textarea id="{{id}}-message" name="message" rows="3" maxlength="600"></textarea>
+    </div>
+
+    <div class="field field--wide field--honeypot" aria-hidden="true">
+      <label for="{{id}}-company">Leave this field empty</label>
+      <input id="{{id}}-company" name="company" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="field field--wide field--check">
+      <input id="{{id}}-consent" name="consent" type="checkbox" required aria-describedby="{{id}}-consent-error">
+      <label for="{{id}}-consent">I agree to be contacted by the school about admissions by phone, WhatsApp or email.</label>
+      <p class="field__error" id="{{id}}-consent-error" hidden></p>
+    </div>
+  </div>
+
+  <div class="enquiry__actions">
+    <button class="btn btn--primary btn--lg" type="submit" data-submit>
+      {{icon:send}}<span data-submit-label>Send enquiry</span>
+    </button>
+    <p class="enquiry__privacy">We use these details only to answer your enquiry.</p>
+  </div>
+
+  <div class="enquiry__result" data-result tabindex="-1" hidden></div>
+</form>

@@ -1,0 +1,180 @@
+<!--page
+{
+  "title": "The Delhi Public School Nizamabad | Admissions Open 2027–28",
+  "description": "Admissions open for 2027–28 at The Delhi Public School Nizamabad (D.P.S.E), Nursery to Grade XII. Smart labs, mini golf, skating rink, arts, music and transport.",
+  "nav": "home"
+}
+-->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__plate" id="hero-title">
+        <span class="hero__plate-body">
+          <span class="hero__plate-top">Admissions open</span>
+          <span class="hero__plate-year">{{site.sessionDisplay}}</span>
+        </span>
+      </h1>
+      <p class="ribbon">{{site.admissionStatus}}</p>
+      <p class="hero__script">Give your child the perfect start to a bright and successful future</p>
+      <p class="hero__lead">
+        A D.P.S.E school in {{site.city}} for {{site.classes}}, where children learn in modern classrooms
+        and smart computer labs, and spend their afternoons on a mini golf course, a skating rink and in the arts and music rooms.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="admissions.html#enquiry">Register your interest</a>
+        <a class="btn btn--outline btn--lg" href="tel:{{site.phone1Href}}">{{icon:phone}}<span>{{site.phone1}}</span></a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__panel hero__panel--a">
+        <img src="assets/img/campus-768.webp" srcset="assets/img/campus-768.webp 768w, assets/img/campus-1344.webp 1344w"
+             sizes="(min-width: 64em) 30vw, 60vw" width="1344" height="756" alt="" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero__panel hero__panel--b">
+        <img src="assets/img/labs-768.webp" width="768" height="432" alt="" decoding="async">
+      </div>
+      <div class="hero__panel hero__panel--c">
+        <img src="assets/img/golf-768.webp" width="768" height="432" alt="" decoding="async">
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero__chips">
+    {{> facility-chips}}
+  </div>
+</section>
+
+<section class="section welcome" aria-labelledby="welcome-title">
+  <div class="container welcome__grid">
+    <div class="welcome__copy">
+      <h2 class="section__title" id="welcome-title">A school that grows with your child</h2>
+      <p>
+        The Delhi Public School Nizamabad is being built for families who want strong academics and a full,
+        active school day. From the first day of Nursery to the last board exam in Grade XII, children learn
+        with teachers who know them by name, in a campus designed for reading, experimenting, playing and performing.
+      </p>
+      <p>
+        We work under the aegis of the Delhi Public Secondary Education Organization ({{site.org}}), and our motto,
+        printed on every crest, sets the tone for the school: <em>{{site.motto}}.</em>
+      </p>
+      <a class="text-link" href="about.html">Read about our vision and approach</a>
+    </div>
+
+    <figure class="welcome__media">
+      <img src="assets/img/classroom-768.webp" srcset="assets/img/classroom-768.webp 768w, assets/img/classroom-1344.webp 1344w"
+           sizes="(min-width: 64em) 560px, 100vw" width="1344" height="756" loading="lazy" decoding="async"
+           alt="Students working in groups at round tables in a bright classroom, with an art corner and music practice in the background">
+    </figure>
+
+    <dl class="facts">
+      <div class="facts__item"><dt>Classes</dt><dd>{{site.classes}}</dd></div>
+      <div class="facts__item"><dt>First admissions</dt><dd>Session {{site.sessionDisplay}}</dd></div>
+      <div class="facts__item"><dt>Organisation</dt><dd>{{site.org}}</dd></div>
+      <div class="facts__item"><dt>Campus</dt><dd>{{site.city}}, {{site.state}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--sky stages" aria-labelledby="stages-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title" id="stages-title">Four stages, one path from Nursery to Grade XII</h2>
+      <p class="section__lead">Each stage builds on the one before it, so children move up without starting over.</p>
+    </div>
+
+    <ol class="stage-path" role="list">
+      <li class="stage-path__item">
+        <span class="stage-path__grades">Nursery to UKG</span>
+        <h3 class="stage-path__name">Pre-primary</h3>
+        <p>Learning through play, stories, rhymes and hands-on activity, at the pace of a young child.</p>
+        <a class="text-link" href="academics.html#pre-primary">Pre-primary in detail</a>
+      </li>
+      <li class="stage-path__item">
+        <span class="stage-path__grades">Grades I to V</span>
+        <h3 class="stage-path__name">Primary</h3>
+        <p>Strong reading, writing and number skills, built with projects, activity corners and smart-class lessons.</p>
+        <a class="text-link" href="academics.html#primary">Primary in detail</a>
+      </li>
+      <li class="stage-path__item">
+        <span class="stage-path__grades">Grades VI to VIII</span>
+        <h3 class="stage-path__name">Middle</h3>
+        <p>Subject teachers, lab work, coding and a wider choice of sports, clubs and the arts.</p>
+        <a class="text-link" href="academics.html#middle">Middle school in detail</a>
+      </li>
+      <li class="stage-path__item">
+        <span class="stage-path__grades">Grades IX to XII</span>
+        <h3 class="stage-path__name">Secondary and senior secondary</h3>
+        <p>Focused board preparation, stream choices in Grade XI, and guidance for college and careers.</p>
+        <a class="text-link" href="academics.html#secondary">Secondary in detail</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section facilities-mosaic" aria-labelledby="facilities-title">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <h2 class="section__title" id="facilities-title">Room to learn, and room to play</h2>
+      <a class="btn btn--outline" href="facilities.html">See all facilities</a>
+    </div>
+
+    <ul class="mosaic" role="list">
+      <li class="mosaic__item mosaic__item--wide">
+        <a href="facilities.html#computer-labs">
+          <img src="assets/img/labs-768.webp" srcset="assets/img/labs-768.webp 768w, assets/img/labs-1344.webp 1344w" sizes="(min-width: 64em) 600px, 100vw"
+               width="1344" height="756" loading="lazy" decoding="async" alt="Students building a robot car and coding on computers in the smart lab">
+          <span class="mosaic__caption"><strong>Smart computer labs</strong><span>Coding, robotics and digital skills from the primary years.</span></span>
+        </a>
+      </li>
+      <li class="mosaic__item">
+        <a href="facilities.html#golf">
+          <img src="assets/img/golf-768.webp" width="768" height="432" loading="lazy" decoding="async" alt="A student lining up a putt on the green of the school's mini golf course">
+          <span class="mosaic__caption"><strong>Mini golf course</strong><span>Focus, patience and good sportsmanship.</span></span>
+        </a>
+      </li>
+      <li class="mosaic__item">
+        <a href="facilities.html#skating">
+          <img src="assets/img/skating-704.webp" width="704" height="420" loading="lazy" decoding="async" alt="Students in helmets and pads skating on the outdoor rink">
+          <span class="mosaic__caption"><strong>Skating rink</strong><span>Balance, fitness and a lot of fun.</span></span>
+        </a>
+      </li>
+      <li class="mosaic__item">
+        <a href="facilities.html#arts-music">
+          <img src="assets/img/arts-music-544.webp" width="544" height="520" loading="lazy" decoding="async" alt="Students painting at easels while others play guitar and keyboard">
+          <span class="mosaic__caption"><strong>Arts and music</strong><span>Painting, craft, vocals and instruments.</span></span>
+        </a>
+      </li>
+      <li class="mosaic__item mosaic__item--plain">
+        <a href="facilities.html#transport">
+          <span class="mosaic__icon">{{icon:bus}}</span>
+          <span class="mosaic__caption"><strong>Transport facility</strong><span>School buses on routes across {{site.city}}.</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section admissions-teaser" aria-labelledby="admissions-title">
+  <div class="container admissions-teaser__grid">
+    <div>
+      <h2 class="section__title" id="admissions-title">How admission works</h2>
+      <p class="section__lead">Registration for {{site.sessionDisplay}} opens soon. Here is what happens, from first enquiry to the first day of school.</p>
+      <ol class="steps steps--compact" role="list">
+        <li class="steps__item"><h3 class="steps__title">Send an enquiry</h3><p>Share your child's details online or by phone.</p></li>
+        <li class="steps__item"><h3 class="steps__title">Register</h3><p>Fill in the registration form once it opens.</p></li>
+        <li class="steps__item"><h3 class="steps__title">Meet us</h3><p>An informal interaction with your child, and a campus tour.</p></li>
+        <li class="steps__item"><h3 class="steps__title">Confirm the seat</h3><p>Submit documents and complete the admission formalities.</p></li>
+      </ol>
+      <a class="btn btn--primary" href="admissions.html">Admission details</a>
+    </div>
+    <figure class="poster-frame">
+      <img src="assets/img/admissions-poster-1024.webp" width="1024" height="576" loading="lazy" decoding="async"
+           alt="Admissions open 2027–28 poster for The Delhi Public School Nizamabad, registration soon">
+    </figure>
+  </div>
+</section>
+
+{{> cta-band title="Be the first to know when registration opens" text="Leave your details and the admissions office will call you, answer your questions and book a campus visit for your family."}}
+
+{{> promo-dialog}}

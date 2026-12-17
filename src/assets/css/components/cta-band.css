@@ -1,0 +1,72 @@
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--green-700);
+  color: var(--green-50);
+}
+
+/* Poster stripes along the right edge */
+.cta-band::before,
+.cta-band::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+.cta-band::before {
+  right: 9%;
+  width: 1.1rem;
+  background: var(--yellow-400);
+}
+
+.cta-band::after {
+  right: -6%;
+  width: 13%;
+  background: var(--green-800);
+  box-shadow: -2.6rem 0 0 -0.4rem var(--paper);
+}
+
+.cta-band__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s-6);
+  align-items: center;
+  padding-block: var(--s-8);
+}
+
+.cta-band__title {
+  color: var(--paper);
+  font-size: var(--fs-2xl);
+  max-width: 20ch;
+}
+
+.cta-band__copy p {
+  margin-top: var(--s-3);
+  max-width: 52ch;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+@media (min-width: 64em) {
+  .cta-band__inner {
+    grid-template-columns: 1.3fr 1fr;
+    padding-right: 14%;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .cta-band::before,
+  .cta-band::after {
+    display: none;
+  }
+}

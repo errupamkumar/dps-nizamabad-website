@@ -1,0 +1,300 @@
+/* Top contact bar */
+.topbar {
+  background: var(--green-800);
+  color: var(--green-50);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-5);
+  padding-block: var(--s-2);
+}
+
+.topbar__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-5);
+}
+
+.topbar__contact li,
+.topbar__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.topbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar a:hover {
+  color: var(--yellow-400);
+}
+
+.topbar .icon {
+  color: var(--yellow-400);
+  width: 1rem;
+  height: 1rem;
+}
+
+.topbar__notice a {
+  color: var(--yellow-400);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 47.99em) {
+  .topbar__contact li:first-child,
+  .topbar__contact .topbar__email {
+    display: none;
+  }
+
+  .topbar__inner {
+    justify-content: flex-start;
+  }
+}
+
+/* Sticky header with the crest hanging below it, as on the poster */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(255 255 255 / 0.97);
+  border-bottom: 1px solid var(--line-soft);
+  transition: box-shadow 0.2s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: var(--header-h);
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  align-self: flex-start;
+  color: var(--navy-800);
+  text-decoration: none;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.brand:hover {
+  color: var(--navy-800);
+}
+
+.brand__pennant {
+  display: grid;
+  place-items: start center;
+  width: 6rem;
+  height: calc(var(--header-h) + 1.75rem);
+  padding-top: 0.6rem;
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  filter: drop-shadow(0 6px 10px rgb(21 25 68 / 0.18));
+  transition: height 0.25s var(--ease-out), width 0.25s var(--ease-out);
+  flex: none;
+}
+
+.brand__pennant img {
+  width: 4.9rem;
+  transition: width 0.25s var(--ease-out);
+}
+
+.site-header.is-scrolled .brand__pennant {
+  height: var(--header-h);
+  width: 5rem;
+}
+
+.site-header.is-scrolled .brand__pennant img {
+  width: 3.9rem;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: var(--header-h);
+  font-family: var(--font-display);
+  text-transform: uppercase; /* brand lockup, as printed on the crest and poster */
+  line-height: 1;
+  min-width: 0;
+}
+
+.brand__the {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.brand__delhi {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.brand__rest {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 0.2rem;
+  white-space: nowrap;
+}
+
+/* Navigation */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--navy-800);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.nav-toggle .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.nav-toggle__close,
+.site-header.is-open .nav-toggle__open {
+  display: none;
+}
+
+.site-header.is-open .nav-toggle__close {
+  display: inline;
+}
+
+.nav {
+  display: none;
+}
+
+.nav__link {
+  display: block;
+  color: var(--navy-800);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav__link:hover {
+  color: var(--green-700);
+}
+
+.nav__link[aria-current="page"] {
+  color: var(--green-700);
+}
+
+@media (max-width: 67.99em) {
+  .site-header.is-open .nav {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    padding: var(--s-6) var(--gutter) var(--s-6) calc(var(--gutter) + 7rem);
+    background: var(--paper);
+    border-bottom: 4px solid var(--yellow-400);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .nav__list li + li {
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .nav__link {
+    padding: var(--s-3) 0;
+    font-size: var(--fs-lg);
+  }
+
+  .nav__link[aria-current="page"] {
+    box-shadow: inset 4px 0 0 var(--yellow-400);
+    padding-left: var(--s-3);
+  }
+
+  .nav__cta {
+    margin-top: var(--s-5);
+    width: 100%;
+  }
+}
+
+@media (max-width: 30em) {
+  .site-header.is-open .nav {
+    padding-left: var(--gutter);
+    padding-top: var(--s-8);
+  }
+
+  .brand__pennant {
+    width: 4.75rem;
+  }
+
+  .brand__pennant img {
+    width: 3.9rem;
+  }
+
+  .brand {
+    gap: var(--s-3);
+  }
+
+  .brand__delhi {
+    font-size: 1.45rem;
+  }
+
+  .brand__rest {
+    font-size: 0.6rem;
+  }
+
+  .nav-toggle__label {
+    display: none;
+  }
+}
+
+@media (min-width: 68em) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .nav__list {
+    display: flex;
+    gap: clamp(0.75rem, 1.6vw, 1.6rem);
+  }
+
+  .nav__link {
+    position: relative;
+    padding-block: var(--s-2);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+
+  .nav__link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--yellow-400);
+  }
+}

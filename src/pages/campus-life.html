@@ -1,0 +1,134 @@
+<!--page
+{
+  "title": "Campus Life and Photo Gallery | The Delhi Public School Nizamabad",
+  "description": "Photos of classrooms, smart labs, the mini golf course, skating rink, arts and music at The Delhi Public School Nizamabad, and the clubs and events that fill the school year.",
+  "nav": "campus-life"
+}
+-->
+{{> page-hero crumb="Campus life" title="A day at DPS Nizamabad" lead="Lessons in the morning, labs and studios after, and the golf green and skating rink to finish. Take a look around." image="campus-walk-784.webp" w="784" h="476" alt="Students in uniform walking along a garden path in front of the school building"}}
+
+<section class="section" aria-labelledby="gallery-title" data-module="gallery">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <h2 class="section__title" id="gallery-title">Photo gallery</h2>
+      <p class="visually-hidden" data-gallery-status aria-live="polite"></p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter photos">
+      <button class="filters__btn" type="button" data-filter="all" aria-pressed="true">All photos</button>
+      <button class="filters__btn" type="button" data-filter="academics" aria-pressed="false">Classrooms and labs</button>
+      <button class="filters__btn" type="button" data-filter="sports" aria-pressed="false">Sport</button>
+      <button class="filters__btn" type="button" data-filter="arts" aria-pressed="false">Arts and music</button>
+      <button class="filters__btn" type="button" data-filter="campus" aria-pressed="false">Campus</button>
+    </div>
+
+    <ul class="gallery" role="list">
+      <li class="gallery__item" data-category="campus">
+        <button class="gallery__open" type="button" data-full="assets/img/campus-1344.webp" data-caption="The main building and gardens">
+          <img src="assets/img/campus-768.webp" width="768" height="432" loading="lazy" decoding="async" alt="The red-brick school building behind a garden path lined with palms">
+          <span class="gallery__zoom">{{icon:zoom}}</span>
+        </button>
+        <p class="gallery__caption">The main building and gardens</p>
+      </li>
+      <li class="gallery__item" data-category="academics">
+        <button class="gallery__open" type="button" data-full="assets/img/classroom-1344.webp" data-caption="Group work in a modern classroom">
+          <img src="assets/img/classroom-768.webp" width="768" height="432" loading="lazy" decoding="async" alt="Students working in groups at round tables in a bright classroom">
+          <span class="gallery__zoom">{{icon:zoom}}</span>
+        </button>
+        <p class="gallery__caption">Group work in a modern classroom</p>
+      </li>
+      <li class="gallery__item" data-category="academics">
+        <button class="gallery__open" type="button" data-full="assets/img/labs-1344.webp" data-caption="Coding in the smart computer lab">
+          <img src="assets/img/labs-768.webp" width="768" height="432" loading="lazy" decoding="async" alt="Students at computers in the smart lab with their teacher">
+          <span class="gallery__zoom">{{icon:zoom}}</span>
+        </button>
+        <p class="gallery__caption">Coding in the smart computer lab</p>
+      </li>
+      <li class="gallery__item" data-category="academics">
+        <button class="gallery__open" type="button" data-full="assets/img/robotics-750.webp" data-caption="Building a robot car">
+          <img src="assets/img/robotics-750.webp" width="750" height="426" loading="lazy" decoding="async" alt="Two students wiring a small robot car while their teacher watches">
+          <span class="gallery__zoom">{{icon:zoom}}</span>
+        </button>
+        <p class="gallery__caption">Building a robot car</p>
+      </li>
+      <li class="gallery__item" data-category="sports">
+        <button class="gallery__open" type="button" data-full="assets/img/golf-1344.webp" data-caption="Putting practice on the mini golf course">
+          <img src="assets/img/golf-768.webp" width="768" height="432" loading="lazy" decoding="async" alt="A student lining up a putt on the mini golf green">
+          <span class="gallery__zoom">{{icon:zoom}}</span>
+        </button>
+        <p class="gallery__caption">Putting practice on the mini golf course</p>
+      </li>
+      <li class="gallery__item" data-category="sports">
+        <button class="gallery__open" type="button" data-full="assets/img/skating-704.webp" data-caption="Skating on the outdoor rink">
+          <img src="assets/img/skating-704.webp" width="704" height="420" loading="lazy" decoding="async" alt="Students in helmets and pads skating on the outdoor rink">
+          <span class="gallery__zoom">{{icon:zoom}}</span>
+        </button>
+        <p class="gallery__caption">Skating on the outdoor rink</p>
+      </li>
+      <li class="gallery__item" data-category="arts">
+        <button class="gallery__open" type="button" data-full="assets/img/arts-music-544.webp" data-caption="Painting, guitar and keyboard in the arts room">
+          <img src="assets/img/arts-music-544.webp" width="544" height="520" loading="lazy" decoding="async" alt="Students painting at easels while others play guitar and keyboard">
+          <span class="gallery__zoom">{{icon:zoom}}</span>
+        </button>
+        <p class="gallery__caption">Painting, guitar and keyboard in the arts room</p>
+      </li>
+      <li class="gallery__item" data-category="campus">
+        <button class="gallery__open" type="button" data-full="assets/img/campus-walk-784.webp" data-caption="On the way to class">
+          <img src="assets/img/campus-walk-784.webp" width="784" height="476" loading="lazy" decoding="async" alt="Three students walking together along a garden path">
+          <span class="gallery__zoom">{{icon:zoom}}</span>
+        </button>
+        <p class="gallery__caption">On the way to class</p>
+      </li>
+    </ul>
+
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <div class="lightbox__stage">
+        <div class="lightbox__top">
+          <p class="lightbox__counter" aria-live="polite"></p>
+          <button class="lightbox__btn" type="button" data-close aria-label="Close photo viewer">{{icon:close}}</button>
+        </div>
+        <div class="lightbox__figure">
+          <button class="lightbox__btn lightbox__btn--prev" type="button" data-prev aria-label="Previous photo">{{icon:chevron-left}}</button>
+          <img class="lightbox__img" src="assets/img/campus-768.webp" width="1344" height="756" alt="">
+          <button class="lightbox__btn lightbox__btn--next" type="button" data-next aria-label="Next photo">{{icon:chevron-right}}</button>
+        </div>
+        <p class="lightbox__caption"></p>
+      </div>
+    </dialog>
+  </div>
+</section>
+
+<section class="section section--sky" aria-labelledby="clubs-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title" id="clubs-title">Clubs and activities</h2>
+      <p class="section__lead">Every student joins at least one club each year, and can try a new one every term.</p>
+    </div>
+    <ul class="features" role="list">
+      <li class="features__item"><h3>{{icon:monitor}}Coding and robotics</h3><p>Build, program and test robots, games and simple apps.</p></li>
+      <li class="features__item"><h3>{{icon:flask}}Young scientists</h3><p>Experiments, science fairs and model-making.</p></li>
+      <li class="features__item"><h3>{{icon:music}}Music and choir</h3><p>Vocals, keyboard, guitar and percussion, with regular performances.</p></li>
+      <li class="features__item"><h3>{{icon:palette}}Art and craft</h3><p>Painting, clay, paper craft and exhibitions of student work.</p></li>
+      <li class="features__item"><h3>{{icon:leaf}}Eco club</h3><p>Gardening, recycling drives and caring for the campus.</p></li>
+      <li class="features__item"><h3>{{icon:trophy}}Quiz and debate</h3><p>Thinking on your feet, research and public speaking.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="year-title">
+  <div class="container grid-2">
+    <div>
+      <h2 class="section__title" id="year-title">Through the school year</h2>
+      <p class="section__lead">Events that bring students, teachers and families together.</p>
+    </div>
+    <ul class="check-list" role="list">
+      <li>{{icon:check}}<span><strong>Sports day</strong>, with house competitions in athletics, skating and golf</span></li>
+      <li>{{icon:check}}<span><strong>Annual day</strong>, where every class performs on stage</span></li>
+      <li>{{icon:check}}<span><strong>Science and art exhibitions</strong> of projects made during the year</span></li>
+      <li>{{icon:check}}<span><strong>Festivals</strong> such as Independence Day, Bathukamma, Diwali and Christmas</span></li>
+      <li>{{icon:check}}<span><strong>Field trips</strong> and community service projects in Nizamabad</span></li>
+    </ul>
+  </div>
+</section>
+
+{{> cta-band title="Picture your child here?" text="Send an enquiry for 2027–28 and we will invite your family for a campus visit."}}

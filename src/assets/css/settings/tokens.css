@@ -1,0 +1,80 @@
+/* Design tokens, sampled from the 2027–28 admissions poster. */
+:root {
+  /* Brand */
+  --green-900: #04331a;
+  --green-800: #064a25;
+  --green-700: #0b6b35;   /* primary: poster panels and buttons */
+  --green-600: #118142;
+  --green-100: #dff0e5;
+  --green-50: #f0f8f3;
+
+  --yellow-500: #e6db00;
+  --yellow-400: #f2e81a;  /* poster stripes and year */
+  --yellow-200: #faf59a;
+  --yellow-50: #fefce4;
+
+  --navy-900: #151944;
+  --navy-800: #23285f;    /* wordmark */
+  --navy-600: #434a8a;
+
+  --red-700: #ad1f29;     /* "registration soon" ribbon */
+  --red-50: #fdeeee;
+
+  --sky-200: #c8e6f8;
+  --sky-100: #ddf0fb;
+  --sky-50: #eff8fd;
+
+  /* Neutrals (blue-tinted, to sit with the sky wash) */
+  --ink: #1d2345;
+  --ink-soft: #4a5275;
+  --ink-faint: #6b7394;
+  --line: #d4dcea;
+  --line-soft: #e7ecf4;
+  --paper: #ffffff;
+
+  /* Type */
+  --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-body: "Mukta", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-script: "Kaushan Script", "Brush Script MT", cursive;
+
+  --fs-xs: 0.875rem;
+  --fs-sm: 1rem;
+  --fs-base: 1.125rem;
+  --fs-lg: 1.3125rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: clamp(1.875rem, 1.35rem + 1.9vw, 2.625rem);
+  --fs-3xl: clamp(2.25rem, 1.4rem + 3.4vw, 3.875rem);
+
+  --lh-body: 1.6;
+  --lh-tight: 1.15;
+  --measure: 66ch;
+
+  /* Space (8-point, with a 4 for tight spots) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --section-y: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+
+  /* Shape: small radii for controls, none for slanted photo panels */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --slant: 14%;
+
+  --shadow-sm: 0 1px 2px rgb(21 25 68 / 0.08);
+  --shadow: 0 2px 4px rgb(21 25 68 / 0.06), 0 10px 28px rgb(21 25 68 / 0.1);
+  --shadow-lg: 0 24px 60px rgb(21 25 68 / 0.22);
+
+  --container: 76rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --header-h: 5.25rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--navy-800);
+}

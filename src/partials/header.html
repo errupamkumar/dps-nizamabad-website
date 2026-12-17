@@ -1,0 +1,41 @@
+<div class="topbar" role="region" aria-label="Contact details and admission notice">
+  <div class="container topbar__inner">
+    <ul class="topbar__contact" role="list">
+      <li>{{icon:map-pin}}<span>{{site.city}}, {{site.state}}</span></li>
+      <li><a href="tel:{{site.phone1Href}}">{{icon:phone}}<span>{{site.phone1}}</span></a></li>
+      <li class="topbar__email"><a href="mailto:{{site.email}}">{{icon:mail}}<span>{{site.email}}</span></a></li>
+    </ul>
+    <p class="topbar__notice">
+      <strong>Admissions {{site.sessionDisplay}}:</strong> {{site.admissionStatus}}.
+      <a href="{{root}}admissions.html#enquiry">Register your interest</a>
+    </p>
+  </div>
+</div>
+
+<header class="site-header" data-module="header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{root}}index.html" aria-label="{{site.name}}, home page">
+      <span class="brand__pennant">
+        <img src="{{root}}assets/img/logo-200.webp" width="200" height="175" alt="">
+      </span>
+      <span class="brand__text" aria-hidden="true">
+        <span class="brand__the">The</span>
+        <span class="brand__delhi">Delhi</span>
+        <span class="brand__rest">Public School Nizamabad</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Main menu">
+      <span class="nav-toggle__open">{{icon:menu}}</span>
+      <span class="nav-toggle__close">{{icon:close}}</span>
+      <span class="nav-toggle__label">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul class="nav__list" role="list">
+        {{nav}}
+      </ul>
+      <a class="btn btn--primary nav__cta" href="{{root}}admissions.html#enquiry">Enquire now</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,63 @@
+<!--page
+{
+  "title": "Contact and Campus Visits | The Delhi Public School Nizamabad",
+  "description": "Contact The Delhi Public School Nizamabad: phone, email, office hours and directions. Send an admission enquiry or book a campus visit.",
+  "nav": "contact"
+}
+-->
+{{> page-hero crumb="Contact" title="Talk to us" lead="Call, email or send the form below. The admissions office replies to every enquiry." image="campus-1344.webp" w="1344" h="756" alt="The school campus with gardens and the main building"}}
+
+<section class="section" id="visit" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div>
+      <h2 class="section__title" id="contact-title">Reach the admissions office</h2>
+      <ul class="contact-list mt-6" role="list">
+        <li>
+          <span class="contact-list__icon">{{icon:phone}}</span>
+          <div>
+            <h3>Phone</h3>
+            <p><a href="tel:{{site.phone1Href}}">{{site.phone1}}</a></p>
+            <p><a href="tel:{{site.phone2Href}}">{{site.phone2}}</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="contact-list__icon">{{icon:chat}}</span>
+          <div>
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/{{site.whatsapp}}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="contact-list__icon">{{icon:mail}}</span>
+          <div>
+            <h3>Email</h3>
+            <p><a href="mailto:{{site.email}}">{{site.email}}</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="contact-list__icon">{{icon:map-pin}}</span>
+          <div>
+            <h3>Address</h3>
+            <p>{{site.address}}</p>
+          </div>
+        </li>
+        <li>
+          <span class="contact-list__icon">{{icon:clock}}</span>
+          <div>
+            <h3>Office hours</h3>
+            <p>{{site.hours}}</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    {{> enquiry-form id="contact-enquiry"}}
+  </div>
+
+  <div class="container">
+    <div class="map">
+      <iframe title="Map showing {{site.mapQuery}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Nizamabad%2C%20Telangana&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+/* Facility tags from the poster: yellow icon disc + green arrow-ended label */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: var(--s-3) var(--s-4);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--paper);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.chip__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--yellow-400);
+  color: var(--green-800);
+  border: 3px solid var(--paper);
+  flex: none;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.chip__icon .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.chip__label {
+  flex: 1;
+  margin-left: -1.25rem;
+  padding: 0.55rem 1.75rem 0.55rem 1.85rem;
+  background: var(--green-700);
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
+  transition: background-color 0.15s ease;
+}
+
+.chip:hover {
+  color: var(--paper);
+}
+
+.chip:hover .chip__label {
+  background: var(--navy-800);
+}
+
+.chip:hover .chip__icon {
+  transform: rotate(-12deg);
+}
+
+.chip:focus-visible {
+  box-shadow: none;
+}
+
+.chip:focus-visible .chip__label {
+  background: var(--navy-800);
+  outline: 3px solid var(--yellow-400);
+}

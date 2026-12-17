@@ -1,0 +1,59 @@
+/* Accessible tabs. Without JS every panel shows, stacked. */
+.tabs__list {
+  display: none;
+}
+
+.js .tabs__list {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: var(--s-1);
+  border-bottom: 2px solid var(--line);
+}
+
+.tabs__tab {
+  flex: none;
+  padding: var(--s-3) var(--s-4);
+  border: 0;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -3px;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.tabs__tab small {
+  display: block;
+  font-weight: 500;
+  font-size: var(--fs-xs);
+  color: var(--ink-faint);
+}
+
+.tabs__tab:hover {
+  color: var(--green-700);
+}
+
+.tabs__tab[aria-selected="true"] {
+  color: var(--green-800);
+  border-bottom-color: var(--yellow-400);
+}
+
+.tabs__panel {
+  padding-top: var(--s-7);
+}
+
+.js .tabs__panel[hidden] {
+  display: none;
+}
+
+.tabs__panel + .tabs__panel {
+  border-top: 1px solid var(--line);
+}
+
+.js .tabs__panel + .tabs__panel {
+  border-top: 0;
+}

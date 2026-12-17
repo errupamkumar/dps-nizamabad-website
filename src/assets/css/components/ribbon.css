@@ -1,0 +1,29 @@
+/* Red notched ribbon, for the one admission status line */
+.ribbon {
+  display: inline-block;
+  padding: 0.45rem 1.75rem;
+  background: var(--red-700);
+  color: var(--paper);
+  font-weight: 800;
+  font-size: var(--fs-base);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 50%, 100% 100%, 0 100%, 0.8rem 50%);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--green-800);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.badge--red {
+  background: var(--red-50);
+  color: var(--red-700);
+}

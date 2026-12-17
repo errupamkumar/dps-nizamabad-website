@@ -1,0 +1,67 @@
+<footer class="site-footer">
+  <div class="contact-strip">
+    <ul class="container contact-strip__list" role="list">
+      <li>
+        <span class="contact-strip__icon">{{icon:map-pin}}</span>
+        <span>{{site.city}}, {{site.state}}</span>
+      </li>
+      <li>
+        <span class="contact-strip__icon">{{icon:phone}}</span>
+        <span><a href="tel:{{site.phone1Href}}">{{site.phone1}}</a> / <a href="tel:{{site.phone2Href}}">{{site.phone2}}</a></span>
+      </li>
+      <li>
+        <span class="contact-strip__icon">{{icon:mail}}</span>
+        <a href="mailto:{{site.email}}">{{site.email}}</a>
+      </li>
+      <li>
+        <span class="contact-strip__icon">{{icon:globe}}</span>
+        <a href="{{site.url}}/">{{site.domain}}</a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <img class="site-footer__logo" src="{{root}}assets/img/logo-200.webp" width="200" height="175" alt="D.P.S.E crest" loading="lazy">
+      <p class="site-footer__name">{{site.name}}</p>
+      <p class="site-footer__aegis">{{site.aegis}} ({{site.org}})</p>
+      <p class="site-footer__motto">{{site.motto}}</p>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Footer">
+      <h2 class="site-footer__heading">Explore</h2>
+      <ul role="list">
+        <li><a href="{{root}}about.html">About the school</a></li>
+        <li><a href="{{root}}academics.html">Academics</a></li>
+        <li><a href="{{root}}facilities.html">Facilities</a></li>
+        <li><a href="{{root}}campus-life.html">Campus life</a></li>
+        <li><a href="{{root}}contact.html">Contact and directions</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Admissions {{site.sessionDisplay}}</h2>
+      <ul role="list">
+        <li><a href="{{root}}admissions.html#process">How to apply</a></li>
+        <li><a href="{{root}}admissions.html#eligibility">Age eligibility</a></li>
+        <li><a href="{{root}}admissions.html#documents">Documents checklist</a></li>
+        <li><a href="{{root}}admissions.html#faq">Questions parents ask</a></li>
+        <li><a href="{{root}}admissions.html#enquiry">Admission enquiry form</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Visit us</h2>
+      <p>{{site.address}}</p>
+      <p>{{site.hours}}</p>
+      <a class="btn btn--accent btn--sm" href="{{root}}contact.html#visit">Plan a campus visit</a>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <p>&copy; <span data-year>2027</span> {{site.name}}. All rights reserved.</p>
+      <p>{{site.aegis}}</p>
+    </div>
+  </div>
+</footer>

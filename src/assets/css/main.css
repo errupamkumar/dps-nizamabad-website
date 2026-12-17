@@ -1,0 +1,30 @@
+/*
+ * The Delhi Public School Nizamabad: stylesheet entry point.
+ * The build inlines these imports, in order, into one minified file.
+ * Add a new component: create components/<name>.css and import it below.
+ */
+@import url("settings/tokens.css");
+@import url("base/reset.css");
+@import url("base/typography.css");
+@import url("base/utilities.css");
+
+@import url("layout/container.css");
+@import url("layout/header.css");
+@import url("layout/footer.css");
+
+@import url("components/buttons.css");
+@import url("components/chips.css");
+@import url("components/ribbon.css");
+@import url("components/page-hero.css");
+@import url("components/steps.css");
+@import url("components/tabs.css");
+@import url("components/accordion.css");
+@import url("components/form.css");
+@import url("components/gallery.css");
+@import url("components/dialog.css");
+@import url("components/cta-band.css");
+@import url("components/table.css");
+@import url("components/split.css");
+
+@import url("pages/home.css");
+@import url("pages/inner.css");

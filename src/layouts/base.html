@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
+  <meta name="robots" content="{{page.robots}}">
+  <link rel="canonical" href="{{page.url}}">
+  <meta name="theme-color" content="{{site.themeColor}}">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{site.name}}">
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:url" content="{{page.url}}">
+  <meta property="og:image" content="{{site.url}}/assets/img/admissions-poster.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="576">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="{{root}}favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{root}}favicon-32.png">
+  <link rel="apple-touch-icon" href="{{root}}apple-touch-icon.png">
+  <link rel="manifest" href="{{root}}site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Mukta:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&display=swap">
+  <link rel="stylesheet" href="{{asset:css/main.css}}">
+  <script type="module" src="{{asset:js/main.js}}"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "School",
+    "name": "{{site.name}}",
+    "alternateName": "{{site.shortName}}",
+    "url": "{{site.url}}/",
+    "logo": "{{site.url}}/assets/img/logo.png",
+    "image": "{{site.url}}/assets/img/admissions-poster.jpg",
+    "email": "{{site.email}}",
+    "telephone": ["{{site.phone1Href}}", "{{site.phone2Href}}"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "{{site.city}}",
+      "addressRegion": "{{site.state}}",
+      "addressCountry": "IN"
+    },
+    "parentOrganization": {
+      "@type": "EducationalOrganization",
+      "name": "Delhi Public Secondary Education Organization",
+      "alternateName": "{{site.org}}"
+    }
+  }
+  </script>
+</head>
+<body class="page-{{page.slug}}">
+  {{sprite}}
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  {{> header}}
+
+  <main id="main" tabindex="-1">
+{{content}}
+  </main>
+
+  {{> footer}}
+</body>
+</html>

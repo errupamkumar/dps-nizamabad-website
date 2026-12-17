@@ -1,54 +1,117 @@
-<<<<<<< HEAD
-# The Delhi Public School Nizamabad — Official Website
+# The Delhi Public School Nizamabad: website
 
-Responsive, bilingual (English / हिन्दी), light-and-dark-theme web experience for **The Delhi Public School Nizamabad** (*Under the AEGIS of Delhi Public Secondary Education Organization — D.P.S.E*).
+Static website for **The Delhi Public School Nizamabad** (under the aegis of the Delhi Public Secondary
+Education Organization, D.P.S.E), built around the 2027–28 admissions campaign.
 
-## Features
+The visual language comes straight from the admissions poster: forest green and signal yellow, the navy
+serif wordmark, the red "registration" ribbon, slanted photo panels and the icon tags for the six
+signature facilities. The official D.P.S.E crest is cut from the poster artwork.
 
-- **Authentic Brand Palette & Theme Modes**:
-  - **Light Mode**: DPS Forest Green (`#006B38`), Deep Navy (`#1B2452`), Golden Yellow (`#F7D117`), Crisp White (`#FFFFFF`), and Soft Sky (`#F2F6FC`).
-  - **Dark Mode**: Deep Midnight Slate (`#090E1A`), Luminous Emerald (`#10B981`), and Gold (`#FACC15`) with `localStorage` persistence and system preference detection.
-- **Full Bilingual Support (English & हिन्दी)**:
-  - Instant header language switcher (`dps_lang` persisted in `localStorage`) translating navigation, hero copy, stats, facilities, academic wings, testimonials, FAQs, form labels/placeholders, validation messages, and submission confirmations.
-- **Interactive Background Carousels**:
-  - **Hero Background Carousel**: Full-bleed crossfading campus photographs with subtle Ken Burns zoom, synchronized slide preview card, animated 6-second progress bar, dot indicators, prev/next controls, and pause-on-hover.
-  - **Testimonials Background Carousel**: Crossfading atmospheric campus backdrop behind parent testimonials with manual and automatic cycling.
-- **Interactive Modules**:
-  - Auto-rotating campus notice ticker bar.
-  - Filterable campus facilities grid (`All`, `Sports & Outdoors`, `STEM & Classrooms`, `Arts & Transport`) with detailed modal inspection.
-  - Academic Wings stage switcher (`Pre-Primary`, `Primary`, `Middle`, `Secondary`).
-  - Campus Life gallery with full-screen prev/next Lightbox and keyboard (`Escape`, `ArrowLeft`, `ArrowRight`) navigation.
-  - Quick Admission FAQs accordion and 2027-28 Admission Enquiry form with validation and bilingual confirmation reference ID (`DPSNZB-2027-XXXX`).
+## Quick start
 
-## Project Structure
+Requires **Node.js 18+**. No `npm install` is needed: the build has zero dependencies.
+
+```bash
+npm run dev      # build, serve on http://127.0.0.1:8080 and rebuild on every save
+npm run build    # production build into dist/
+npm run serve    # serve an existing dist/ build
+```
+
+Deploy the **`dist/`** folder to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, cPanel).
+Point the host's 404 page at `404.html`.
+
+## Pages
+
+| Page | File | What it does |
+| --- | --- | --- |
+| Home | `src/pages/index.html` | Poster-style hero, facility tags, stages, facilities mosaic, admission steps, admissions pop-up |
+| About | `src/pages/about.html` | Who we are, vision, mission, crest and motto, values, teaching cycle, Principal's message |
+| Academics | `src/pages/academics.html` | Tabbed stages (Pre-primary to Senior secondary), teaching approach, co-curricular |
+| Facilities | `src/pages/facilities.html` | The six signature facilities in detail, safety and support |
+| Campus life | `src/pages/campus-life.html` | Filterable photo gallery with lightbox, clubs, school-year events |
+| Admissions | `src/pages/admissions.html` | Process, age eligibility, documents, FAQs, enquiry form, poster download |
+| Contact | `src/pages/contact.html` | Phone, WhatsApp, email, hours, enquiry form, map |
+| 404 | `src/pages/404.html` | Friendly not-found page |
+
+## Project structure
 
 ```text
 dps-nizamabad/
-├── index.html
-├── README.md
-└── assets/
-    ├── app.js
-    ├── i18n.js
-    ├── styles.css
-    └── img/
-        ├── admissions-promo.jpg
-        ├── logo.svg
-        ├── campus-hero.jpg
-        ├── modern-classroom.jpg
-        ├── smart-labs.jpg
-        └── sports-golf.jpg
+├── assets-source/          Original artwork (poster, campus photos). Not deployed.
+├── public/                 Copied as-is to dist/ (favicons, web manifest)
+├── scripts/
+│   ├── build.mjs           Zero-dependency static site builder + link checker
+│   ├── serve.mjs           Local server with --watch rebuilds
+│   └── optimize_images.py  Turns assets-source/ into web-ready WebP + favicons
+├── src/
+│   ├── data/site.json      Single source of truth: name, phones, email, session, nav
+│   ├── layouts/base.html   <head>, SEO/Open Graph/JSON-LD, header and footer slots
+│   ├── partials/           Reusable blocks: header, footer, page-hero, enquiry-form, cta-band, ...
+│   ├── pages/              One file per page
+│   └── assets/
+│       ├── css/            settings/ → base/ → layout/ → components/ → pages/ (bundled by build)
+│       ├── js/main.js      Loads only the modules a page uses (data-module="...")
+│       ├── js/modules/     header, tabs, gallery, enquiry-form, promo
+│       ├── icons.svg       Inline SVG icon sprite
+│       └── img/            Optimised images (generated)
+├── tests/                  pytest + Playwright QA suite
+└── docs/QA-REPORT.md       Latest QA report, with screenshots in docs/qa-screenshots/
 ```
 
-## Running Locally
+## Everyday edits
 
-Because `index.html` loads local scripts and images cleanly over HTTP, serve the directory with any static web server:
+**Change a phone number, email, session or admission status.** Edit `src/data/site.json`. Every page,
+the footer, the structured data and the form's WhatsApp/email fallback update on the next build.
 
-```powershell
-python -m http.server 8765 --bind 127.0.0.1
+**Edit page text.** Open the page in `src/pages/`. Each starts with a header holding its `title` and
+meta `description`.
+
+**Add a page.** Create `src/pages/new-page.html` with a `<!--page {...} -->` header, then add it to `nav`
+in `site.json` if it belongs in the menu. The sitemap updates automatically.
+
+**Add or replace photos.** Put the original in `assets-source/`, add a line to `PHOTOS` in
+`scripts/optimize_images.py`, then run `npm run images` (needs Python with Pillow).
+
+### Template syntax
+
+| Token | Meaning |
+| --- | --- |
+| `{{site.phone1}}` | Value from `site.json` |
+| `{{page.title}}` | Value from the page header |
+| `{{> page-hero title="..." image="..."}}` | Include a partial with arguments |
+| `{{icon:phone}}` | Inline icon from `icons.svg` |
+| `{{root}}` | Path prefix to the site root |
+
+The build **fails** on an unknown variable, a missing partial or icon, a broken internal link, a link to a
+missing `#anchor`, or a duplicate `id`, so mistakes never reach the live site.
+
+## Admission enquiry form
+
+The site is static, so the form needs somewhere to send enquiries:
+
+- **With an endpoint (recommended):** set `"formEndpoint"` in `site.json` to a URL that accepts a JSON
+  `POST` (Formspree, Getform, a Google Apps Script web app, or the school's CRM). The parent sees
+  "Enquiry sent" with a reference number such as `DPSN-2728-K7QX`.
+- **Without an endpoint (current setting):** after validation the parent gets one-tap **Send on WhatsApp**
+  and **Send by email** buttons with the enquiry already written, addressed to the school.
+
+Validation covers required fields, Indian mobile numbers (`98765 43210`, `+91…`, `0…`), email format,
+date of birth range and consent. A hidden honeypot field drops spam bots.
+
+## Quality checks
+
+```bash
+pip install pytest playwright && python -m playwright install chromium   # once
+npm test
 ```
 
-Then open `http://127.0.0.1:8765/index.html` in your browser.
-=======
-# dps-nizamabad-website
-Static website for The Delhi Public School Nizamabad (D.P.S.E) - Admissions Open 2027-28
->>>>>>> 0e53c55a2d39610a4a5d175a42daf25fb462ac32
+185 automated checks: build output, SEO metadata, heading order, alt text, labels, structured data,
+image budgets, every page at 2 viewports with no console errors or broken images, no sideways scrolling
+from 320 to 1920 px, every interactive feature, keyboard focus, and an axe-core WCAG 2.1 AA audit.
+See [docs/QA-REPORT.md](docs/QA-REPORT.md).
+
+## Browser support
+
+Current Chrome, Edge, Firefox and Safari (desktop and mobile). Uses native `<dialog>`, `<details>`,
+ES modules and CSS `clip-path`. Without JavaScript, all content remains readable: academic stages
+stack, FAQs still open, and the gallery still shows every photo.

@@ -1,0 +1,14 @@
+<dialog class="promo" data-module="promo" aria-labelledby="promo-title">
+  <div class="promo__body">
+    <button class="promo__close" type="button" data-close aria-label="Close admissions notice">{{icon:close}}</button>
+    <img class="promo__poster" src="{{root}}assets/img/admissions-poster-1024.webp" width="1024" height="576" loading="lazy"
+         alt="Admissions open 2027–28 poster: registration soon. Mini golf course, skating rink, smart computer labs, arts and music, transport facility and modern classrooms.">
+    <div class="promo__footer">
+      <p class="promo__title" id="promo-title">Admissions open for {{site.sessionDisplay}}. {{site.admissionStatus}}.</p>
+      <div class="promo__actions">
+        <a class="btn btn--primary" href="{{root}}admissions.html#enquiry" data-close-link>Register your interest</a>
+        <button class="btn btn--outline" type="button" data-close>Maybe later</button>
+      </div>
+    </div>
+  </div>
+</dialog>
