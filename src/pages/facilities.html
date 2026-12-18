@@ -5,11 +5,15 @@
   "nav": "facilities"
 }
 -->
-{{> page-hero crumb="Facilities" title="A campus built for the whole school day" lead="Six signature facilities, chosen so that every child has somewhere to think, make, move and perform." image="golf-1344.webp" w="1344" h="756" alt="Students practising on the mini golf course, with the skating rink behind them"}}
+{{> page-hero crumb="Facilities" title="A campus built for the whole school day" lead="Classrooms, labs, a library, playing fields, a skating rink and more, so that every child has somewhere to think, make, move and perform." image="campus-grounds-1024.webp" w="1024" h="576" alt="The school building across the playing field, with students at football practice and school buses parked by the gate"}}
 
-<section class="section section--sky facilities-index" aria-label="Jump to a facility">
+<section class="section section--sky facilities-index" aria-labelledby="glance-title">
   <div class="container">
-    {{> facility-chips}}
+    <div class="section__head">
+      <h2 class="section__title" id="glance-title">Facilities at a glance</h2>
+      <p class="section__lead">Select a facility to read more about it.</p>
+    </div>
+    {{> facility-list}}
   </div>
 </section>
 
@@ -142,9 +146,9 @@
     </div>
     <ul class="values" role="list">
       <li class="values__item"><span class="values__icon">{{icon:shield}}</span><h3>Secure campus</h3><p>Controlled entry, visitor registration and staff on duty at every gate and corridor.</p></li>
-      <li class="values__item"><span class="values__icon">{{icon:heart}}</span><h3>Health room</h3><p>A first-aid room with trained staff, and parents contacted straight away if a child is unwell.</p></li>
+      <li class="values__item" id="infirmary"><span class="values__icon">{{icon:first-aid}}</span><h3>Infirmary</h3><p>A first-aid room with trained staff, and parents contacted straight away if a child is unwell.</p></li>
       <li class="values__item"><span class="values__icon">{{icon:flask}}</span><h3>Science laboratories</h3><p>Equipped labs for physics, chemistry and biology, with safety rules taught before every practical.</p></li>
-      <li class="values__item"><span class="values__icon">{{icon:book}}</span><h3>Library</h3><p>Books for every age and reading level, with regular library periods on the timetable.</p></li>
+      <li class="values__item" id="library"><span class="values__icon">{{icon:book}}</span><h3>Library</h3><p>Books for every age and reading level, with regular library periods on the timetable.</p></li>
     </ul>
   </div>
 </section>

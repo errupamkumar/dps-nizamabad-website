@@ -407,8 +407,12 @@
   color: var(--green-700);
 }
 
+.find-us {
+  margin-top: var(--s-8);
+}
+
 .map {
-  margin-top: var(--s-7);
+  margin-top: var(--s-6);
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--line);

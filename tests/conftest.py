@@ -87,7 +87,7 @@ def make_page(browser, base_url):
         page.on("pageerror", lambda e: page.console_errors.append(str(e)))
         page.on("requestfailed", lambda r: page.failed_requests.append(r.url))
         if not promo:
-            page.add_init_script("sessionStorage.setItem('dps_promo_seen','1')")
+            page.add_init_script("window.DPS_DISABLE_PROMO = true")
         page.goto(f"{base_url}/{path}", wait_until="networkidle")
         page.wait_for_function("document.documentElement.dataset.ready === 'true'")
         return page
@@ -109,4 +109,13 @@ def scroll_through(page):
             window.scrollTo(0, 0);
         }"""
     )
-    page.wait_for_load_state("networkidle")
+    # The embedded Google map keeps fetching tiles, so "network idle" may never arrive
+    # on pages that show it. Wait for our own images instead.
+    try:
+        page.wait_for_load_state("networkidle", timeout=8000)
+    except Exception:
+        pass
+    page.wait_for_function(
+        "[...document.images].filter(i => i.getClientRects().length && (i.loading !== 'lazy' || i.getBoundingClientRect().top < innerHeight)).every(i => i.complete)",
+        timeout=15000,
+    )

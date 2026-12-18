@@ -21,7 +21,18 @@
   "email": "admissions@dpsnizamabad.edu.in",
   "hours": "Monday to Saturday, 9:00 am to 4:00 pm",
   "mapQuery": "Nizamabad, Telangana",
+  "lat": "18.631877899169922",
+  "lng": "78.17317199707031",
+  "mapUrl": "https://maps.google.com/maps?q=18.631877899169922%2C78.17317199707031&z=17&hl=en",
+  "mapEmbed": "https://www.google.com/maps?q=18.631877899169922%2C78.17317199707031&z=15&hl=en&output=embed",
+  "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=18.631877899169922%2C78.17317199707031",
   "formEndpoint": "",
+  "social": {
+    "youtube": "https://www.youtube.com/",
+    "facebook": "https://www.facebook.com/",
+    "instagram": "https://www.instagram.com/"
+  },
+  "poweredBy": { "name": "SRM ECO Tech", "url": "https://srmecotech.com/" },
   "themeColor": "#0b6b35",
   "nav": [
     { "id": "home", "label": "Home", "href": "index.html" },

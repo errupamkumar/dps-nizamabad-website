@@ -1,0 +1,19 @@
+<div class="location">
+  <div class="location__card">
+    <h3>{{title}}</h3>
+    <ul class="location__list" role="list">
+      <li>{{icon:map-pin}}<span>{{site.address}}</span></li>
+      <li>{{icon:phone}}<span><a href="tel:{{site.phone1Href}}">{{site.phone1}}</a></span></li>
+      <li>{{icon:mail}}<span><a href="mailto:{{site.email}}">{{site.email}}</a></span></li>
+      <li>{{icon:clock}}<span>{{site.hours}}</span></li>
+    </ul>
+    <div class="location__actions">
+      <a class="btn btn--accent" href="{{site.directionsUrl}}" target="_blank" rel="noopener">{{icon:navigation}}<span>Get directions<span class="visually-hidden"> (opens in a new tab)</span></span></a>
+      <a class="btn btn--ghost-light" href="{{site.mapUrl}}" target="_blank" rel="noopener">{{icon:map-pin}}<span>Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></span></a>
+    </div>
+  </div>
+  <div class="location__map">
+    <iframe title="Map showing the location of {{site.name}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="{{site.mapEmbed}}" allowfullscreen></iframe>
+  </div>
+</div>

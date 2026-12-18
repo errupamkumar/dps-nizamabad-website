@@ -11,6 +11,7 @@ const MODULES = {
   gallery: () => import('./modules/gallery.js'),
   'enquiry-form': () => import('./modules/enquiry-form.js'),
   promo: () => import('./modules/promo.js'),
+  'hero-slides': () => import('./modules/hero-slides.js'),
 };
 
 document.documentElement.classList.add('js');

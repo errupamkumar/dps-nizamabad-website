@@ -165,7 +165,7 @@ export function build() {
   const icons = new Set([...sprite.matchAll(/<symbol id="i-([\w-]+)"/g)].map((m) => m[1]));
   const layout = read(join(SRC, 'layouts', 'base.html'));
 
-  rmSync(DIST, { recursive: true, force: true });
+  rmSync(DIST, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   mkdirSync(join(DIST, 'assets', 'css'), { recursive: true });
 
   // Static files

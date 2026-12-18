@@ -6,42 +6,51 @@
 }
 -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
-    <div class="hero__copy">
-      <h1 class="hero__plate" id="hero-title">
-        <span class="hero__plate-body">
-          <span class="hero__plate-top">Admissions open</span>
-          <span class="hero__plate-year">{{site.sessionDisplay}}</span>
-        </span>
-      </h1>
-      <p class="ribbon">{{site.admissionStatus}}</p>
-      <p class="hero__script">Give your child the perfect start to a bright and successful future</p>
-      <p class="hero__lead">
-        A D.P.S.E school in {{site.city}} for {{site.classes}}, where children learn in modern classrooms
-        and smart computer labs, and spend their afternoons on a mini golf course, a skating rink and in the arts and music rooms.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href="admissions.html#enquiry">Register your interest</a>
-        <a class="btn btn--outline btn--lg" href="tel:{{site.phone1Href}}">{{icon:phone}}<span>{{site.phone1}}</span></a>
+  <div class="hero__stage" data-module="hero-slides">
+    <div class="hero__slides">
+      <img class="hero__slide is-active" src="assets/img/campus-atrium-1024.webp"
+           srcset="assets/img/campus-atrium-640.webp 640w, assets/img/campus-atrium-1024.webp 1024w, assets/img/campus-atrium-1600.webp 1600w"
+           sizes="100vw" width="1600" height="900" alt="" data-label="The central atrium" decoding="async" fetchpriority="high">
+      <img class="hero__slide" src="assets/img/campus-field-1024.webp"
+           srcset="assets/img/campus-field-640.webp 640w, assets/img/campus-field-1024.webp 1024w, assets/img/campus-field-1600.webp 1600w"
+           sizes="100vw" width="1600" height="900" alt="" data-label="The main building and football field" decoding="async" loading="lazy">
+      <img class="hero__slide" src="assets/img/campus-walkway-1024.webp"
+           srcset="assets/img/campus-walkway-640.webp 640w, assets/img/campus-walkway-1024.webp 1024w, assets/img/campus-walkway-1600.webp 1600w"
+           sizes="100vw" width="1600" height="900" alt="" data-label="The tree-lined walkway" decoding="async" loading="lazy">
+      <img class="hero__slide" src="assets/img/campus-entrance-1024.webp"
+           srcset="assets/img/campus-entrance-640.webp 640w, assets/img/campus-entrance-1024.webp 1024w, assets/img/campus-entrance-1600.webp 1600w"
+           sizes="100vw" width="1600" height="900" alt="" data-label="Students at the main entrance" decoding="async" loading="lazy">
+      <img class="hero__slide" src="assets/img/campus-grounds-1024.webp"
+           srcset="assets/img/campus-grounds-640.webp 640w, assets/img/campus-grounds-1024.webp 1024w, assets/img/campus-grounds-1600.webp 1600w"
+           sizes="100vw" width="1600" height="900" alt="" data-label="The playing fields and school buses" decoding="async" loading="lazy">
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title">Give your child the perfect start to a bright and successful future</h1>
+        <p class="hero__lead">
+          A D.P.S.E school in {{site.city}} for {{site.classes}}, where children learn in modern classrooms
+          and smart computer labs, and spend their afternoons on a mini golf course, a skating rink and in the arts and music rooms.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--accent btn--lg" href="admissions.html#enquiry">{{icon:send}}<span>Admission enquiry</span></a>
+          <a class="btn btn--ghost-light btn--lg" href="tel:{{site.phone1Href}}">{{icon:phone}}<span>{{site.phone1}}</span></a>
+        </div>
       </div>
     </div>
 
-    <div class="hero__visual" aria-hidden="true">
-      <div class="hero__panel hero__panel--a">
-        <img src="assets/img/campus-768.webp" srcset="assets/img/campus-768.webp 768w, assets/img/campus-1344.webp 1344w"
-             sizes="(min-width: 64em) 30vw, 60vw" width="1344" height="756" alt="" fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero__panel hero__panel--b">
-        <img src="assets/img/labs-768.webp" width="768" height="432" alt="" decoding="async">
-      </div>
-      <div class="hero__panel hero__panel--c">
-        <img src="assets/img/golf-768.webp" width="768" height="432" alt="" decoding="async">
-      </div>
+    <div class="container hero__controls" hidden>
+      <div class="hero__dots" role="group" aria-label="Campus photos"></div>
+      <button class="hero__pause" type="button" aria-label="Pause slideshow">
+        <span class="hero__pause-icon" aria-hidden="true"></span>
+      </button>
     </div>
   </div>
 
-  <div class="container hero__chips">
-    {{> facility-chips}}
+  <div class="hero__strip">
+    <div class="container">
+      {{> facility-chips}}
+    </div>
   </div>
 </section>
 
@@ -155,6 +164,22 @@
   </div>
 </section>
 
+<section class="section photo-band" aria-labelledby="amenities-title">
+  <img class="photo-band__bg" src="assets/img/campus-pavilion-1024.webp"
+       srcset="assets/img/campus-pavilion-640.webp 640w, assets/img/campus-pavilion-1024.webp 1024w, assets/img/campus-pavilion-1600.webp 1600w"
+       sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <div>
+        <h2 class="section__title" id="amenities-title">Everything your child needs, on one campus</h2>
+        <p class="section__lead">Eleven facilities that make up the school day, from the classroom to the skating rink.</p>
+      </div>
+      <a class="btn btn--accent" href="facilities.html">Explore the facilities</a>
+    </div>
+    {{> facility-list}}
+  </div>
+</section>
+
 <section class="section admissions-teaser" aria-labelledby="admissions-title">
   <div class="container admissions-teaser__grid">
     <div>
@@ -172,6 +197,19 @@
       <img src="assets/img/admissions-poster-1024.webp" width="1024" height="576" loading="lazy" decoding="async"
            alt="Admissions open 2027–28 poster for The Delhi Public School Nizamabad, registration soon">
     </figure>
+  </div>
+</section>
+
+<section class="section section--sky" aria-labelledby="location-title">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <div>
+        <h2 class="section__title" id="location-title">Visit the campus</h2>
+        <p class="section__lead">Come and see the school for yourself. The admissions office will show you around.</p>
+      </div>
+      <a class="btn btn--outline" href="contact.html">All contact details</a>
+    </div>
+    {{> location-map title="How to reach us"}}
   </div>
 </section>
 

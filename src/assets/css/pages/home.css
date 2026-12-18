@@ -1,75 +1,75 @@
-/* ---------- Hero: the poster, translated to the web ---------- */
-.hero {
+/* ---------- Hero: a slow slideshow of the campus behind the welcome message ---------- */
+.hero__stage {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  padding-block: var(--s-8) var(--s-7);
-  background: linear-gradient(112deg, var(--sky-50) 0%, var(--sky-100) 58%, var(--sky-50) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(34rem, 92svh, 40rem);
+  background: var(--green-900);
+  color: var(--paper);
 }
 
-.hero__grid {
-  display: grid;
-  gap: var(--s-7);
-  align-items: center;
+.hero__slides {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+}
+
+/* Darken the photos where the words sit; the poster's green tints the shade */
+.hero__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgb(4 30 16 / 0.55), transparent 35%),
+    linear-gradient(180deg, rgb(4 51 26 / 0.42), rgb(4 51 26 / 0.8));
+}
+
+.hero__inner {
+  padding-block: var(--s-8) 6rem;
 }
 
 .hero__copy {
-  position: relative;
-  z-index: 2;
-  padding-top: var(--s-4);
+  max-width: 40rem;
+  padding-left: var(--s-5);
+  border-left: 6px solid var(--yellow-400);
 }
 
-/* The yellow offset outline sits on the wrapper so the clip-path does not cut it off */
-.hero__plate {
-  display: inline-block;
-  filter: drop-shadow(0.55rem 0.55rem 0 var(--yellow-400));
-}
-
-.hero__plate-body {
-  display: flex;
-  flex-direction: column;
-  padding: 0.85rem 2.6rem 1rem 2.2rem;
-  background: linear-gradient(160deg, var(--green-600), var(--green-800));
-  clip-path: polygon(1.1rem 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%);
-  font-family: var(--font-body);
-  line-height: 1;
-}
-
-.hero__plate-top {
-  color: var(--paper);
-  font-size: clamp(1.65rem, 1.05rem + 2.6vw, 2.85rem);
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  text-transform: uppercase; /* matches the poster's headline */
-}
-
-.hero__plate-year {
-  margin-top: 0.3rem;
-  color: var(--yellow-400);
-  font-size: clamp(2.75rem, 1.6rem + 5vw, 5rem);
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-
-.hero .ribbon {
-  position: relative;
-  z-index: 1;
-  display: table;
-  margin: -0.4rem 0 0 1.75rem;
-}
-
-.hero__script {
-  margin-top: var(--s-6);
-  max-width: 24ch;
+.hero__title {
   font-family: var(--font-script);
-  font-size: clamp(1.4rem, 1.05rem + 1.25vw, 2rem);
-  line-height: 1.35;
-  color: var(--navy-800);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 1.25rem + 3.6vw, 4rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--yellow-400);
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
 }
 
 .hero__lead {
-  margin-top: var(--s-4);
-  max-width: 46ch;
-  color: var(--ink-soft);
+  margin-top: var(--s-5);
+  max-width: 50ch;
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+  color: var(--paper);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.4);
 }
 
 .hero__actions {
@@ -79,75 +79,102 @@
   margin-top: var(--s-6);
 }
 
-/* Slanted photo panels over a green field with a yellow stripe */
-.hero__visual {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 0.7rem;
-  height: clamp(15rem, 44vw, 31rem);
-}
-
-.hero__visual::before,
-.hero__visual::after {
-  content: "";
+/* Slideshow controls: one dot per photo, and a pause button (WCAG 2.2.2) */
+.hero__controls:not([hidden]) {
   position: absolute;
-  z-index: 0;
-  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: var(--s-5);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
 }
 
-.hero__visual::before {
-  inset: -30% -60vw -30% 22%;
-  background: linear-gradient(170deg, var(--green-600), var(--green-800));
-  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+.hero__dots {
+  display: flex;
+  gap: var(--s-1);
 }
 
-.hero__visual::after {
-  top: -30%;
-  bottom: -30%;
-  left: 14%;
-  width: 1.1rem;
+.hero__dot {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hero__dot::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+  transition: width 0.3s var(--ease-out), background-color 0.2s ease;
+}
+
+.hero__dot[aria-current="true"]::before {
+  width: 1.75rem;
   background: var(--yellow-400);
-  transform: skewX(-9.5deg);
-  box-shadow: 1.8rem 0 0 -0.35rem var(--paper);
 }
 
-.hero__panel {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+.hero__dot:hover::before {
+  background: var(--paper);
 }
 
-.hero__panel img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hero__pause {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid rgb(255 255 255 / 0.75);
+  border-radius: 50%;
+  background: rgb(4 51 26 / 0.45);
+  color: var(--paper);
+  cursor: pointer;
 }
 
-.hero__panel--a {
-  grid-row: 1 / 3;
-  --slant: 18%;
+.hero__pause:hover {
+  background: var(--paper);
+  color: var(--green-800);
 }
 
-.hero__panel--a img {
-  object-position: 38% 50%;
+/* Two bars while playing, a triangle while paused */
+.hero__pause-icon {
+  width: 0.75rem;
+  height: 0.8rem;
+  border-left: 0.25rem solid currentColor;
+  border-right: 0.25rem solid currentColor;
 }
 
-.hero__panel--b,
-.hero__panel--c {
-  --slant: 22%;
+.hero__pause[data-paused] .hero__pause-icon {
+  width: 0;
+  height: 0;
+  margin-left: 0.2rem;
+  border-style: solid;
+  border-width: 0.45rem 0 0.45rem 0.75rem;
+  border-color: transparent transparent transparent currentColor;
 }
 
-.hero__panel--c img {
-  object-position: 30% 60%;
+.hero__dot:focus-visible,
+.hero__pause:focus-visible {
+  outline: 3px solid var(--yellow-400);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
-.hero__chips {
-  position: relative;
-  z-index: 2;
-  padding-top: var(--s-7);
+/* On phones the dots would sit under the corner "Admissions" button; keep the pause button */
+@media (max-width: 39.99em) {
+  .hero__dots {
+    display: none;
+  }
+}
+
+.hero__strip {
+  padding-block: var(--s-6);
+  background: linear-gradient(180deg, var(--sky-50), var(--sky-100));
 }
 
 @media (min-width: 36em) {
@@ -157,13 +184,18 @@
 }
 
 @media (min-width: 64em) {
-  .hero {
-    padding-top: var(--s-7);
+  .hero__stage {
+    min-height: clamp(36rem, 80vh, 46rem);
   }
 
-  .hero__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    min-height: 31rem;
+  .hero__stage::before {
+    background:
+      linear-gradient(0deg, rgb(4 30 16 / 0.5), transparent 30%),
+      linear-gradient(90deg, rgb(4 51 26 / 0.92) 0%, rgb(4 51 26 / 0.78) 38%, rgb(4 51 26 / 0.2) 72%, rgb(4 51 26 / 0) 100%);
+  }
+
+  .hero__copy {
+    padding-left: var(--s-6);
   }
 
   .hero .chips {
@@ -172,55 +204,24 @@
   }
 }
 
-@media (max-width: 63.99em) {
-  .hero {
-    padding-top: var(--s-7);
-  }
-
-  /* Keep the stripes inside the photo block so they never run behind the buttons */
-  .hero__visual::before {
-    inset: 0 -50vw 0 22%;
-  }
-
-  .hero__visual::after {
-    top: 0;
-    bottom: 0;
+/* One slow drift on the photo in view; off for people who prefer less motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__slide.is-active {
+    animation: hero-drift 9s linear both;
   }
 
   .hero__copy {
-    padding-top: var(--s-4);
+    animation: copy-in 0.8s var(--ease-out) both;
   }
 }
 
-/* One orchestrated entrance on first load */
-@media (prefers-reduced-motion: no-preference) {
-  .hero__plate {
-    animation: plate-in 0.7s var(--ease-out) both;
-  }
-
-  .hero .ribbon {
-    animation: ribbon-in 0.6s var(--ease-out) 0.35s both;
-  }
-
-  .hero__panel {
-    animation: panel-in 0.9s var(--ease-out) both;
-  }
-
-  .hero__panel--a { animation-delay: 0.1s; }
-  .hero__panel--b { animation-delay: 0.25s; }
-  .hero__panel--c { animation-delay: 0.4s; }
+@keyframes hero-drift {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
 }
 
-@keyframes plate-in {
-  from { opacity: 0; transform: translateX(-1.5rem); }
-}
-
-@keyframes ribbon-in {
-  from { opacity: 0; transform: translateY(-0.5rem); }
-}
-
-@keyframes panel-in {
-  from { opacity: 0; transform: translateX(2.5rem); }
+@keyframes copy-in {
+  from { opacity: 0; transform: translateY(1rem); }
 }
 
 /* ---------- Welcome ---------- */

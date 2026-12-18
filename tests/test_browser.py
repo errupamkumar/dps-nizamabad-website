@@ -33,7 +33,7 @@ def test_page_loads_cleanly(make_page, path, viewport):
 def test_no_horizontal_overflow(browser, base_url, path, width):
     ctx = browser.new_context(viewport={"width": width, "height": 900})
     page = ctx.new_page()
-    page.add_init_script("sessionStorage.setItem('dps_promo_seen','1')")
+    page.add_init_script("window.DPS_DISABLE_PROMO = true")
     page.goto(f"{base_url}/{path}", wait_until="networkidle")
     overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
     ctx.close()
@@ -122,17 +122,40 @@ def test_skip_link_moves_focus_to_main(make_page):
 
 # ---------------------------------------------------------------- promo pop-up
 
-def test_promo_shows_once_per_session(make_page):
+def test_promo_shows_on_every_home_visit(make_page):
     page = make_page("index.html", promo=True)
     dialog = page.locator("dialog.promo")
     expect(dialog).to_be_visible(timeout=4000)
+    page.wait_for_function("document.querySelector('.promo__poster').naturalWidth > 0")
     expect(page.locator(".promo__close")).to_be_visible()
     page.locator(".promo__close").click()
     expect(dialog).to_be_hidden()
 
-    page.reload(wait_until="networkidle")
-    page.wait_for_timeout(2200)
+    page.reload()
+    expect(dialog).to_be_visible(timeout=4000)
+
+
+def test_promo_reopens_from_corner_button(make_page):
+    page = make_page("index.html", promo=True)
+    dialog = page.locator("dialog.promo")
+    launcher = page.get_by_role("button", name=re.compile("Admissions 2027"))
+    expect(dialog).to_be_visible(timeout=4000)
+    page.get_by_role("button", name="Maybe later").click()
     expect(dialog).to_be_hidden()
+    expect(launcher).to_be_visible()
+    launcher.click()
+    expect(dialog).to_be_visible()
+    page.mouse.click(5, 5)  # backdrop closes it
+    expect(dialog).to_be_hidden()
+    expect(launcher).to_be_focused()
+
+
+def test_promo_corner_button_available_when_auto_open_is_off(make_page):
+    page = make_page("index.html")  # automatic opening disabled for tests
+    page.wait_for_timeout(1600)
+    expect(page.locator("dialog.promo")).to_be_hidden()
+    page.get_by_role("button", name=re.compile("Admissions 2027")).click()
+    expect(page.locator("dialog.promo")).to_be_visible()
 
 
 def test_promo_closes_with_escape_and_cta_goes_to_form(make_page):
@@ -194,12 +217,12 @@ def test_deep_link_opens_stage(make_page, stage):
 def test_gallery_filters(make_page):
     page = make_page("campus-life.html")
     items = page.locator(".gallery__item:visible")
-    expect(items).to_have_count(8)
-    for label, count in [("Sport", 2), ("Classrooms and labs", 3), ("Arts and music", 1), ("Campus", 2), ("All photos", 8)]:
+    expect(items).to_have_count(15)
+    for label, count in [("Sport", 3), ("Classrooms and labs", 3), ("Arts and music", 1), ("Campus", 8), ("All photos", 15)]:
         page.get_by_role("button", name=label, exact=True).click()
         expect(items).to_have_count(count)
         expect(page.get_by_role("button", name=label, exact=True)).to_have_attribute("aria-pressed", "true")
-    expect(page.locator("[data-gallery-status]")).to_have_text("Showing 8 of 8 photos")
+    expect(page.locator("[data-gallery-status]")).to_have_text("Showing 15 of 15 photos")
 
 
 def test_lightbox_navigation_and_focus_return(make_page):
@@ -209,16 +232,19 @@ def test_lightbox_navigation_and_focus_return(make_page):
     opener.click()
     lightbox = page.locator("dialog.lightbox")
     expect(lightbox).to_be_visible()
-    expect(page.locator(".lightbox__counter")).to_have_text("1 of 2")
-    expect(page.locator(".lightbox__caption")).to_have_text("Putting practice on the mini golf course")
+    expect(page.locator(".lightbox__counter")).to_have_text("1 of 3")
+    expect(page.locator(".lightbox__caption")).to_have_text("Football on the main field")
     page.wait_for_function("document.querySelector('.lightbox__img').naturalWidth > 0")
 
     page.locator("[data-next]").click()
-    expect(page.locator(".lightbox__counter")).to_have_text("2 of 2")
-    page.keyboard.press("ArrowRight")  # wraps
-    expect(page.locator(".lightbox__counter")).to_have_text("1 of 2")
+    expect(page.locator(".lightbox__counter")).to_have_text("2 of 3")
+    expect(page.locator(".lightbox__caption")).to_have_text("Putting practice on the mini golf course")
     page.keyboard.press("ArrowLeft")
-    expect(page.locator(".lightbox__counter")).to_have_text("2 of 2")
+    expect(page.locator(".lightbox__counter")).to_have_text("1 of 3")
+    page.keyboard.press("ArrowLeft")  # wraps backwards
+    expect(page.locator(".lightbox__counter")).to_have_text("3 of 3")
+    page.keyboard.press("ArrowRight")  # wraps forwards
+    expect(page.locator(".lightbox__counter")).to_have_text("1 of 3")
 
     page.keyboard.press("Escape")
     expect(lightbox).to_be_hidden()
@@ -420,5 +446,131 @@ def test_works_without_javascript(browser, base_url):
     page.locator(".faq__item summary").first.click()
     expect(page.locator(".faq__a").first).to_be_visible()
     page.goto(f"{base_url}/campus-life.html")
-    expect(page.locator(".gallery__item")).to_have_count(8)
+    expect(page.locator(".gallery__item")).to_have_count(15)
     ctx.close()
+
+
+# ---------------------------------------------------------------- campus photos, facilities list, map
+
+def test_home_hero_campus_slideshow(make_page):
+    for device in ("desktop", "mobile"):
+        page = make_page("index.html", device)
+        expect(page.locator("h1")).to_have_text("Give your child the perfect start to a bright and successful future")
+        expect(page.locator(".hero .hero__plate, .hero .ribbon")).to_have_count(0)  # admissions notice lives in the pop-up only
+        expect(page.locator(".hero__slide")).to_have_count(5)
+        page.wait_for_function("document.querySelector('.hero__slide.is-active').naturalWidth > 0")
+        assert "campus-atrium" in page.locator(".hero__slide.is-active").evaluate("el => el.currentSrc")
+        expect(page.locator(".hero__actions").get_by_role("link", name="Admission enquiry")).to_have_attribute("href", "admissions.html#enquiry")
+        expect(page.locator(".hero__actions a[href^='tel:']")).to_be_visible()
+
+
+def test_hero_slideshow_controls(make_page):
+    page = make_page("index.html")  # reduced motion: starts paused
+    pause = page.locator(".hero__pause")
+    expect(pause).to_have_attribute("aria-label", "Play slideshow")
+    dots = page.locator(".hero__dot")
+    expect(dots).to_have_count(5)
+    expect(dots.nth(0)).to_have_attribute("aria-current", "true")
+    dots.nth(2).click()
+    expect(page.locator(".hero__slide.is-active")).to_have_attribute("data-label", "The tree-lined walkway")
+    expect(dots.nth(2)).to_have_attribute("aria-current", "true")
+    expect(dots.nth(0)).not_to_have_attribute("aria-current", "true")
+    pause.click()
+    expect(pause).to_have_attribute("aria-label", "Pause slideshow")
+
+
+def test_hero_slideshow_autoplays_and_pauses(make_page):
+    page = make_page("index.html", reduced_motion=False)
+    active = page.locator(".hero__slide.is-active")
+    expect(active).to_have_attribute("data-label", "The central atrium")
+    expect(active).to_have_attribute("data-label", "The main building and football field", timeout=9000)
+    page.locator(".hero__pause").click()
+    expect(page.locator(".hero__pause")).to_have_attribute("aria-label", "Play slideshow")
+    page.wait_for_timeout(6800)
+    expect(active).to_have_attribute("data-label", "The main building and football field")
+
+
+@pytest.mark.parametrize("path", ["index.html", "facilities.html"])
+def test_facility_list_has_all_eleven(make_page, path):
+    page = make_page(path)
+    items = page.locator(".amenities__item")
+    expect(items).to_have_count(11)
+    for name in ("Spacious, well-ventilated classrooms", "Modern teaching aids", "Computer labs with internet",
+                 "Library", "Infirmary", "Playgrounds, indoor games and mini golf", "Arts, crafts, dance and music",
+                 "Audio-visual room", "Transport throughout Nizamabad", "Skating rink", "Aerobics"):
+        expect(page.locator(".amenities__title", has_text=name)).to_have_count(1)
+    for icon in page.locator(".amenities__icon use").all():
+        href = icon.get_attribute("href")
+        assert page.locator(href).count() == 1, f"missing icon {href}"
+
+
+def test_facility_card_whole_card_is_clickable(make_page):
+    page = make_page("facilities.html")
+    card = page.locator(".amenities__item", has=page.locator(".amenities__title", has_text="Skating rink"))
+    card.scroll_into_view_if_needed()
+    box = card.bounding_box()
+    page.mouse.click(box["x"] + 12, box["y"] + box["height"] - 12)  # bottom-left corner, away from the title
+    expect(page).to_have_url(re.compile(r"facilities\.html#skating$"))
+
+
+def test_photo_band_text_readable_over_photo(make_page):
+    page = make_page("index.html")
+    band = page.locator(".photo-band")
+    band.scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelector('.photo-band__bg').naturalWidth > 0")
+    overlay = band.evaluate("el => getComputedStyle(el, '::before').backgroundImage")
+    assert "linear-gradient" in overlay
+
+
+def test_contact_map_points_to_campus(make_page):
+    page = make_page("contact.html")
+    src = page.locator(".location__map iframe").get_attribute("src")
+    assert "18.631877899169922" in src and "78.17317199707031" in src and "output=embed" in src
+    directions = page.locator(".find-us").get_by_role("link", name=re.compile("Get directions"))
+    assert "destination=18.631877899169922" in directions.get_attribute("href")
+    expect(page.locator(".find-us").get_by_role("link", name=re.compile("Open in Google Maps"))).to_have_attribute("target", "_blank")
+
+
+def test_home_shows_campus_map(make_page):
+    page = make_page("index.html")
+    frame = page.locator(".location__map iframe")
+    frame.scroll_into_view_if_needed()
+    expect(frame).to_be_visible()
+    assert "18.631877899169922" in frame.get_attribute("src")
+    assert frame.bounding_box()["height"] >= 300
+
+
+def test_club_cards(make_page):
+    page = make_page("campus-life.html")
+    cards = page.locator(".club-card")
+    expect(cards).to_have_count(6)
+    for card in cards.all():
+        icon = card.locator(".club-card__icon").bounding_box()
+        box = card.bounding_box()
+        assert abs((icon["x"] + icon["width"] / 2) - (box["x"] + box["width"] / 2)) < 2, "icon is centred"
+        assert icon["y"] < card.locator(".club-card__title").bounding_box()["y"], "icon sits above the title"
+
+
+def test_footer_social_links_and_credit(make_page):
+    page = make_page("contact.html")
+    footer = page.locator("footer")
+    for name in ("Facebook", "Instagram", "YouTube"):
+        link = footer.get_by_role("link", name=re.compile(name))
+        expect(link).to_have_attribute("target", "_blank")
+        expect(link.locator("use")).to_have_attribute("href", f"#i-{name.lower()}")
+    credit = footer.get_by_role("link", name=re.compile("SRM ECO Tech"))
+    expect(credit).to_have_attribute("href", "https://srmecotech.com/")
+    expect(footer.locator(".site-footer__bottom")).to_contain_text("Powered by SRM ECO Tech")
+
+
+@pytest.mark.parametrize("viewport", ["desktop", "mobile"])
+def test_corner_button_does_not_cover_slideshow_controls(make_page, viewport):
+    page = make_page("index.html", viewport)
+    launcher = page.locator(".promo-launch").bounding_box()
+    for el in page.locator(".hero__pause, .hero__dot").all():
+        if not el.is_visible():
+            continue
+        box = el.bounding_box()
+        overlap = not (box["x"] + box["width"] <= launcher["x"] or launcher["x"] + launcher["width"] <= box["x"]
+                       or box["y"] + box["height"] <= launcher["y"] or launcher["y"] + launcher["height"] <= box["y"])
+        assert not overlap, "the Admissions button covers a slideshow control"

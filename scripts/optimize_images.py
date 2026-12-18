@@ -20,7 +20,6 @@ PUBLIC = ROOT / "public"
 
 # name -> (source file, crop box or None, output widths)
 PHOTOS = {
-    "campus": ("campus-hero.jpg", None, (1344, 768)),
     "classroom": ("modern-classroom.jpg", None, (1344, 768)),
     "labs": ("smart-labs.jpg", None, (1344, 768)),
     "golf": ("sports-golf.jpg", None, (1344, 768)),
@@ -28,8 +27,44 @@ PHOTOS = {
     "arts-music": ("modern-classroom.jpg", (800, 180, 1344, 700), (544,)),
     "skating": ("sports-golf.jpg", (640, 140, 1344, 560), (704,)),
     "robotics": ("smart-labs.jpg", (250, 330, 1000, 756), (750,)),
-    "campus-walk": ("campus-hero.jpg", (560, 280, 1344, 756), (784,)),
 }
+
+
+# Campus views supplied by the school (assets-source/Images). Each is centre-cropped
+# to 16:9 so they can stand in for one another in heroes, bands and the gallery.
+CAMPUS_VIEWS = {
+    "campus-atrium": "I1.jpeg",     # covered atrium and steps, students walking in
+    "campus-walkway": "I2.jpeg",    # tree-lined walkway, playing field, building
+    "campus-field": "I3.jpeg",      # front elevation across the football field
+    "campus-entrance": "I4.jpeg",   # students walking past the entrance canopy
+    "campus-grounds": "I5.jpeg",    # building, field and school buses
+    "campus-front": "I6.jpeg",      # symmetrical front view from the road
+    "campus-drive": "I7.jpeg",      # entrance drive and forecourt
+    "campus-pavilion": "I8.jpeg",   # pavilion looking out to the green
+    "campus-wing": "I9.jpeg",       # classroom wing and entrance canopy
+}
+CAMPUS_WIDTHS = (1600, 1024, 640)
+
+
+def crop_16x9(img: Image.Image) -> Image.Image:
+    w, h = img.size
+    target_h = round(w * 9 / 16)
+    if h >= target_h:
+        top = (h - target_h) // 2
+        return img.crop((0, top, w, top + target_h))
+    target_w = round(h * 16 / 9)
+    left = (w - target_w) // 2
+    return img.crop((left, 0, left + target_w, h))
+
+
+def build_campus_views() -> None:
+    print("Campus views")
+    for name, file in CAMPUS_VIEWS.items():
+        img = crop_16x9(Image.open(SRC / "Images" / file).convert("RGB"))
+        for w in CAMPUS_WIDTHS:
+            h = round(w * 9 / 16)
+            resized = img.resize((w, h), Image.LANCZOS)
+            save_webp(resized, OUT / f"{name}-{w}.webp", quality=74 if w >= 1600 else 78)
 
 
 def save_webp(img: Image.Image, path: Path, quality: int = 78) -> None:
@@ -105,4 +140,5 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     PUBLIC.mkdir(parents=True, exist_ok=True)
     build_photos()
+    build_campus_views()
     build_brand()

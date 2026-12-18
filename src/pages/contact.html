@@ -5,7 +5,7 @@
   "nav": "contact"
 }
 -->
-{{> page-hero crumb="Contact" title="Talk to us" lead="Call, email or send the form below. The admissions office replies to every enquiry." image="campus-1344.webp" w="1344" h="756" alt="The school campus with gardens and the main building"}}
+{{> page-hero crumb="Contact" title="Talk to us" lead="Call, email or send the form below. The admissions office replies to every enquiry." image="campus-drive-1024.webp" w="1024" h="576" alt="The entrance drive and forecourt in front of the main school building"}}
 
 <section class="section" id="visit" aria-labelledby="contact-title">
   <div class="container contact-grid">
@@ -39,6 +39,7 @@
           <div>
             <h3>Address</h3>
             <p>{{site.address}}</p>
+            <p><a href="{{site.mapUrl}}" target="_blank" rel="noopener">View on Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></p>
           </div>
         </li>
         <li>
@@ -54,10 +55,11 @@
     {{> enquiry-form id="contact-enquiry"}}
   </div>
 
-  <div class="container">
-    <div class="map">
-      <iframe title="Map showing {{site.mapQuery}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Nizamabad%2C%20Telangana&amp;output=embed"></iframe>
+  <div class="container find-us">
+    <div class="section__head">
+      <h2 class="section__title" id="find-us-title">Find the campus</h2>
+      <p class="section__lead">Use the map to plan your route, or open it in Google Maps for turn-by-turn directions.</p>
     </div>
+    {{> location-map title="Visit us"}}
   </div>
 </section>

@@ -51,8 +51,14 @@ if (process.argv.includes('--watch')) {
 }
 
 createServer((req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  let path = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, '');
+  let path;
+  try {
+    const url = new URL(req.url, `http://${req.headers.host}`);
+    path = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, '');
+  } catch {
+    res.writeHead(400).end('Bad request');
+    return;
+  }
   let file = join(DIST, path);
   if (!file.startsWith(DIST)) { res.writeHead(403).end('Forbidden'); return; }
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
@@ -61,10 +67,19 @@ createServer((req, res) => {
   let status = 200;
   if (!existsSync(file)) { status = 404; file = join(DIST, '404.html'); }
 
-  res.writeHead(status, {
-    'Content-Type': TYPES[extname(file)] || 'application/octet-stream',
-    'Cache-Control': 'no-cache',
-    'X-Content-Type-Options': 'nosniff',
+  // dist/ is wiped and rewritten on every rebuild, so a file can vanish between the
+  // existence check and the read. Answer 503 instead of crashing the server.
+  const stream = createReadStream(file);
+  stream.on('open', () => {
+    res.writeHead(status, {
+      'Content-Type': TYPES[extname(file)] || 'application/octet-stream',
+      'Cache-Control': 'no-cache',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    stream.pipe(res);
   });
-  createReadStream(file).pipe(res);
+  stream.on('error', () => {
+    if (!res.headersSent) res.writeHead(503, { 'Retry-After': '1', 'Content-Type': 'text/plain' });
+    res.end('Rebuilding, refresh in a moment.');
+  });
 }).listen(PORT, HOST, () => console.log(`Serving dist/ at http://${HOST}:${PORT}`));

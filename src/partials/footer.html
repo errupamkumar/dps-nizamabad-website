@@ -3,7 +3,7 @@
     <ul class="container contact-strip__list" role="list">
       <li>
         <span class="contact-strip__icon">{{icon:map-pin}}</span>
-        <span>{{site.city}}, {{site.state}}</span>
+        <a href="{{site.mapUrl}}" target="_blank" rel="noopener">{{site.city}}, {{site.state}}<span class="visually-hidden"> (map, opens in a new tab)</span></a>
       </li>
       <li>
         <span class="contact-strip__icon">{{icon:phone}}</span>
@@ -26,6 +26,11 @@
       <p class="site-footer__name">{{site.name}}</p>
       <p class="site-footer__aegis">{{site.aegis}} ({{site.org}})</p>
       <p class="site-footer__motto">{{site.motto}}</p>
+      <ul class="social" role="list" aria-label="Follow the school">
+        <li><a class="social__link social__link--facebook" href="{{site.social.facebook}}" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)">{{icon:facebook}}</a></li>
+        <li><a class="social__link social__link--instagram" href="{{site.social.instagram}}" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">{{icon:instagram}}</a></li>
+        <li><a class="social__link social__link--youtube" href="{{site.social.youtube}}" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)">{{icon:youtube}}</a></li>
+      </ul>
     </div>
 
     <nav class="site-footer__col" aria-label="Footer">
@@ -53,6 +58,7 @@
     <div class="site-footer__col">
       <h2 class="site-footer__heading">Visit us</h2>
       <p>{{site.address}}</p>
+      <p><a href="{{site.directionsUrl}}" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       <p>{{site.hours}}</p>
       <a class="btn btn--accent btn--sm" href="{{root}}contact.html#visit">Plan a campus visit</a>
     </div>
@@ -61,7 +67,7 @@
   <div class="site-footer__bottom">
     <div class="container site-footer__bottom-inner">
       <p>&copy; <span data-year>2027</span> {{site.name}}. All rights reserved.</p>
-      <p>{{site.aegis}}</p>
+      <p>Powered by <a class="site-footer__credit" href="{{site.poweredBy.url}}" target="_blank" rel="noopener">{{site.poweredBy.name}}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </div>
   </div>
 </footer>

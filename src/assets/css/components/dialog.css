@@ -160,3 +160,57 @@ dialog::backdrop {
     grid-row: 2;
   }
 }
+
+/* Corner button that reopens the admissions pop-up */
+.promo-launch:not([hidden]) {
+  position: fixed;
+  z-index: 40;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 3rem;
+  padding: 0.55rem 1.1rem 0.55rem 0.9rem;
+  border: 3px solid var(--paper);
+  border-radius: 999px;
+  background: var(--red-700);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  box-shadow: 0 10px 24px -8px rgb(21 25 68 / 0.5);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), background-color 0.15s ease;
+}
+
+.promo-launch .icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--yellow-400);
+}
+
+.promo-launch:hover {
+  background: var(--green-700);
+  transform: translateY(-2px);
+}
+
+.promo-launch:focus-visible {
+  outline: 3px solid var(--yellow-400);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .promo-launch:not([hidden]) {
+    animation: launch-in 0.4s var(--ease-out) both;
+  }
+}
+
+@keyframes launch-in {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
+/* Keep the last footer line clear of the corner button */
+.page-index .site-footer__bottom {
+  padding-bottom: 4.5rem;
+}

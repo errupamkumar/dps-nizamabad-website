@@ -13,10 +13,11 @@ def run_axe(page):
         pytest.skip(f"axe-core could not be loaded: {exc}")
     return page.evaluate(
         """async () => {
-            const r = await axe.run(document, {
+            // The map is a third-party Google iframe: leave it out, and do not wait
+            // for it to answer axe's cross-frame messages (that can hang the audit).
+            const r = await axe.run({ exclude: [['iframe']] }, {
                 runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] },
-                // The map is a third-party Google iframe
-                exclude: [['iframe']],
+                iframes: false,
             });
             return r.violations.map(v => ({
                 id: v.id, impact: v.impact, help: v.help,
@@ -57,7 +58,7 @@ def test_form_errors_pass_axe(make_page):
     assert serious == [], serious
 
 
-@pytest.mark.parametrize("path", ["index.html", "academics.html", "admissions.html", "campus-life.html"])
+@pytest.mark.parametrize("path", ["index.html", "academics.html", "admissions.html", "campus-life.html", "facilities.html", "contact.html"])
 def test_every_focusable_element_shows_focus(make_page, path):
     """Tab through the page; each focused element must change visually (outline or box-shadow)."""
     page = make_page(path)
@@ -69,11 +70,14 @@ def test_every_focusable_element_shows_focus(make_page, path):
             for (const el of els) {
                 el.blur();
                 const before = getComputedStyle(el);
-                const b = [before.boxShadow, before.outlineStyle, before.backgroundColor, before.borderColor].join('|');
+                // Stretched card links draw their ring on ::after, which covers the whole card
+                const b = [before.boxShadow, before.outlineStyle, before.backgroundColor, before.borderColor,
+                           getComputedStyle(el, '::after').boxShadow].join('|');
                 el.focus({ focusVisible: true });
                 if (document.activeElement !== el) continue;
                 const after = getComputedStyle(el);
-                const a = [after.boxShadow, after.outlineStyle, after.backgroundColor, after.borderColor].join('|');
+                const a = [after.boxShadow, after.outlineStyle, after.backgroundColor, after.borderColor,
+                           getComputedStyle(el, '::after').boxShadow].join('|');
                 // .chip shows focus on its label child
                 const child = el.querySelector('.chip__label');
                 const childFocus = child && getComputedStyle(child).outlineStyle !== 'none';

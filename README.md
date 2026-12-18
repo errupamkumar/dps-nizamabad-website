@@ -71,6 +71,24 @@ in `site.json` if it belongs in the menu. The sitemap updates automatically.
 
 **Add or replace photos.** Put the original in `assets-source/`, add a line to `PHOTOS` in
 `scripts/optimize_images.py`, then run `npm run images` (needs Python with Pillow).
+Campus views live in `assets-source/Images/` and are listed in `CAMPUS_VIEWS`; each is cropped
+to 16:9 and saved at 640, 1024 and 1600 px wide (`campus-front-1024.webp` and so on).
+
+**Map and directions.** The campus pin comes from `lat`, `lng`, `mapUrl`, `mapEmbed` and
+`directionsUrl` in `src/data/site.json`. Change them there and the contact page map, the
+footer links and the search-engine data all update.
+
+**Social links and footer credit.** The Facebook, Instagram and YouTube addresses are in
+`social` in `src/data/site.json` (they point to the sites' home pages until the school's own
+accounts exist). The "Powered by" credit is `poweredBy` in the same file.
+
+**Home page slideshow.** The campus photos behind the home page message are the
+`hero__slide` images at the top of `src/pages/index.html`; add, remove or reorder them there.
+They change every six seconds, pause with the button under them, and stay still for visitors
+who have reduced motion turned on.
+
+**Facilities list.** The eleven facilities shown on the home and facilities pages are in
+`src/partials/facility-list.html`.
 
 ### Template syntax
 
