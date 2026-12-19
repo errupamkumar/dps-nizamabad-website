@@ -13,6 +13,13 @@
  *   {{icon:name}}           inline <svg><use> reference to the icon sprite
  *   {{nav}}                 primary navigation list with the active page marked
  *   {{asset:css/main.css}}  asset URL with a content-hash cache buster
+ *   {{srcset:name-640.webp}} srcset of every width of that photo in assets/img
+ *   {{modulepreload}}       preload links for the JS modules the page uses
+ *   {{inlinecss}}           the whole stylesheet, so the first paint needs only the HTML
+ *
+ * For speed, the build also keeps only the icons each page uses, offers the AVIF
+ * version of every photo that has one, and adds a content hash (?v=) to photo and
+ * module URLs so vercel.json can cache them for a year.
  *
  * Usage: node scripts/build.mjs [--quiet]
  */
@@ -116,11 +123,52 @@ function render(template, ctx, depth = 0) {
     if (!version) throw new BuildError(`Unknown asset "${path}" in ${ctx.source}`);
     return `${ctx.root}assets/${path}?v=${version}`;
   });
+  out = out.replace(/\{\{srcset:([\w-]+)-\d+\.webp\}\}/g, (_, name) => {
+    const widths = readdirSync(join(SRC, 'assets', 'img'))
+      .map((file) => file.match(/^(.+)-(\d+)\.webp$/))
+      .filter((m) => m && m[1] === name)
+      .map((m) => Number(m[2]))
+      .sort((a, b) => a - b);
+    if (!widths.length) throw new BuildError(`No photo named "${name}" (used in ${ctx.source})`);
+    return widths.map((w) => `${ctx.root}assets/img/${name}-${w}.webp ${w}w`).join(', ');
+  });
   out = out.replace(/\{\{(site|page)\.([\w.]+)\}\}/g, (_, scope, path) =>
     String(lookup(scope === 'site' ? ctx.site : ctx.page, path, ctx.source)),
   );
   out = out.replace(/\{\{root\}\}/g, ctx.root);
   return out;
+}
+
+/* ---------- Speed: per-page icons, module preloads, versioned photo URLs ---------- */
+function modulesUsed(html) {
+  const names = [...html.matchAll(/\sdata-module="([^"]+)"/g)].flatMap(([, value]) => value.split(/\s+/));
+  return [...new Set(names)];
+}
+
+/** Drops the sprite symbols that neither the page's HTML nor its JS modules mention. */
+function trimSprite(html, moduleSources) {
+  const script = modulesUsed(html).map((name) => moduleSources[name] ?? '').join('\n');
+  return html.replace(/[ \t]*<symbol id="i-([\w-]+)"[\s\S]*?<\/symbol>\r?\n?/g, (symbol, name) =>
+    html.includes(`"#i-${name}"`) || new RegExp(`['"]${name}['"]`).test(script) ? symbol : '',
+  );
+}
+
+/** Wraps each WebP photo that also exists as AVIF, so browsers take the smaller file. */
+function offerAvif(html, imageHashes) {
+  return html.replace(/<img\b[^>]*>/g, (img) => {
+    if (/\sdata-script-src\b/.test(img)) return img; // a <source> would override the src a script sets
+    const srcset = (img.match(/\ssrcset="([^"]+)"/) ?? img.match(/\ssrc="([^"]+)"/))?.[1] ?? '';
+    const files = [...srcset.matchAll(/assets\/img\/([\w-]+)\.webp/g)].map(([, name]) => `${name}.avif`);
+    if (!files.length || !files.every((file) => imageHashes[file])) return img;
+    const sizes = img.match(/\ssizes="[^"]+"/)?.[0] ?? '';
+    return `<picture><source type="image/avif" srcset="${srcset.replaceAll('.webp', '.avif')}"${sizes}>${img}</picture>`;
+  });
+}
+
+function versionImages(html, imageHashes) {
+  return html.replace(/\s(?:src|srcset|href|data-full)="[^"]*assets\/img\/[^"]*"/g, (attribute) =>
+    attribute.replace(/assets\/img\/([\w.-]+)/g, (url, file) => (imageHashes[file] ? `${url}?v=${imageHashes[file]}` : url)),
+  );
 }
 
 /* ---------- Link checker ---------- */
@@ -171,14 +219,27 @@ export function build() {
   // Static files
   cpSync(join(ROOT, 'public'), DIST, { recursive: true });
   cpSync(join(SRC, 'assets', 'img'), join(DIST, 'assets', 'img'), { recursive: true });
+  cpSync(join(SRC, 'assets', 'fonts'), join(DIST, 'assets', 'fonts'), { recursive: true });
   cpSync(join(SRC, 'assets', 'js'), join(DIST, 'assets', 'js'), { recursive: true });
+  const imageHashes = Object.fromEntries(
+    readdirSync(join(SRC, 'assets', 'img')).map((file) => [file, hash(readFileSync(join(SRC, 'assets', 'img', file)))]),
+  );
 
   // CSS bundle
   const css = minifyCss(bundleCss(join(SRC, 'assets', 'css', 'main.css')));
   writeFileSync(join(DIST, 'assets', 'css', 'main.css'), css);
 
-  const jsSource = walk(join(SRC, 'assets', 'js')).map(read).join('\n');
-  const assetHashes = { 'css/main.css': hash(css), 'js/main.js': hash(jsSource) };
+  // JS: main.js imports each module by its versioned URL
+  const modulesDir = join(SRC, 'assets', 'js', 'modules');
+  const moduleSources = Object.fromEntries(
+    readdirSync(modulesDir).map((file) => [file.replace(/\.js$/, ''), read(join(modulesDir, file))]),
+  );
+  const mainJs = read(join(SRC, 'assets', 'js', 'main.js')).replace(
+    /\.\/modules\/([\w-]+)\.js(?=')/g,
+    (url, name) => `${url}?v=${hash(moduleSources[name])}`,
+  );
+  writeFileSync(join(DIST, 'assets', 'js', 'main.js'), mainJs);
+  const assetHashes = { 'css/main.css': hash(css), 'js/main.js': hash(mainJs) };
 
   // Pages
   const pageFiles = readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.html'));
@@ -190,10 +251,17 @@ export function build() {
     const root = page.root ?? '';
     const ctx = { site, page, icons, assetHashes, root, source: `pages/${fileName}` };
     const content = render(body, ctx);
-    const html = render(layout.replace('{{content}}', () => content).replace('{{sprite}}', () => sprite), {
+    const rendered = render(layout.replace('{{content}}', () => content).replace('{{sprite}}', () => sprite), {
       ...ctx,
       source: 'layouts/base.html',
     });
+    const preloads = modulesUsed(rendered)
+      .filter((name) => moduleSources[name])
+      .map((name) => `<link rel="modulepreload" href="${root}assets/js/modules/${name}.js?v=${hash(moduleSources[name])}">`)
+      .join('\n  ');
+    const html = versionImages(offerAvif(trimSprite(rendered, moduleSources), imageHashes), imageHashes)
+      .replace('{{modulepreload}}', () => preloads)
+      .replace('{{inlinecss}}', () => css.replaceAll('../fonts/', `${root}assets/fonts/`));
     const leftover = html.match(/\{\{[^}]*\}\}/);
     if (leftover) throw new BuildError(`Unresolved token ${leftover[0]} in ${fileName}`);
     writeFileSync(join(DIST, fileName), html);

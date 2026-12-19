@@ -33,8 +33,8 @@
   --paper: #ffffff;
 
   /* Type */
-  --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-  --font-body: "Mukta", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Source Serif 4", "Source Serif Fallback", "Iowan Old Style", Georgia, serif;
+  --font-body: "Mukta", "Mukta Fallback", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-script: "Kaushan Script", "Brush Script MT", cursive;
 
   --fs-xs: 0.875rem;

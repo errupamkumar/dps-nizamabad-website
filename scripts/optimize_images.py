@@ -7,7 +7,7 @@ into /src/assets/img (WebP photos, responsive widths) and /public (favicons).
 Run once after adding or replacing a source image:
     python scripts/optimize_images.py
 
-Requires Pillow (pip install pillow).
+Requires Pillow 11.3 or newer, for AVIF (pip install pillow).
 """
 from pathlib import Path
 
@@ -64,12 +64,20 @@ def build_campus_views() -> None:
         for w in CAMPUS_WIDTHS:
             h = round(w * 9 / 16)
             resized = img.resize((w, h), Image.LANCZOS)
-            save_webp(resized, OUT / f"{name}-{w}.webp", quality=74 if w >= 1600 else 78)
+            save_photo(resized, OUT / f"{name}-{w}.webp", quality=74 if w >= 1600 else 78)
 
 
 def save_webp(img: Image.Image, path: Path, quality: int = 78) -> None:
     img.save(path, "WEBP", quality=quality, method=6)
     print(f"  {path.relative_to(ROOT)}  {img.size[0]}x{img.size[1]}  {path.stat().st_size // 1024} KB")
+
+
+def save_photo(img: Image.Image, path: Path, quality: int = 78) -> None:
+    """WebP plus an AVIF about half its size, which the build offers to browsers that can show it."""
+    save_webp(img, path, quality)
+    avif = path.with_suffix(".avif")
+    img.save(avif, "AVIF", quality=50, speed=4)
+    print(f"  {avif.relative_to(ROOT)}  {avif.stat().st_size // 1024} KB")
 
 
 def build_photos() -> None:
@@ -81,11 +89,12 @@ def build_photos() -> None:
         for w in widths:
             h = round(img.height * w / img.width)
             resized = img if w == img.width else img.resize((w, h), Image.LANCZOS)
-            save_webp(resized, OUT / f"{name}-{w}.webp")
+            save_photo(resized, OUT / f"{name}-{w}.webp")
 
     # Admissions poster: WebP for the page, JPEG kept for social sharing (og:image)
     poster = Image.open(SRC / "admissions-promo.jpg").convert("RGB")
     save_webp(poster, OUT / "admissions-poster-1024.webp", quality=85)
+    save_webp(poster.resize((640, 360), Image.LANCZOS), OUT / "admissions-poster-640.webp", quality=85)
     poster.save(OUT / "admissions-poster.jpg", "JPEG", quality=85, optimize=True, progressive=True)
 
 
@@ -116,7 +125,7 @@ def build_brand() -> None:
     logo.quantize(colors=256, method=Image.Quantize.FASTOCTREE).save(OUT / "logo.png", optimize=True)
     logo.save(OUT / "logo-512.webp", "WEBP", quality=90, method=6)
     small = logo.resize((200, round(logo.height * 200 / logo.width)), Image.LANCZOS)
-    small.save(OUT / "logo-200.webp", "WEBP", quality=90, method=6)
+    small.save(OUT / "logo-200.webp", "WEBP", quality=80, alpha_quality=60, method=6)
     for name in ("logo.png", "logo-512.webp", "logo-200.webp"):
         print(f"  src/assets/img/{name}  {(OUT / name).stat().st_size // 1024} KB")
 

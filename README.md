@@ -51,7 +51,7 @@ dps-nizamabad/
 │   └── assets/
 │       ├── css/            settings/ → base/ → layout/ → components/ → pages/ (bundled by build)
 │       ├── js/main.js      Loads only the modules a page uses (data-module="...")
-│       ├── js/modules/     header, tabs, gallery, enquiry-form, promo
+│       ├── js/modules/     header, tabs, gallery, enquiry-form, promo, journey, contact, map
 │       ├── icons.svg       Inline SVG icon sprite
 │       └── img/            Optimised images (generated)
 ├── tests/                  pytest + Playwright QA suite
@@ -81,6 +81,23 @@ footer links and the search-engine data all update.
 **Social links and footer credit.** The Facebook, Instagram and YouTube addresses are in
 `social` in `src/data/site.json` (they point to the sites' home pages until the school's own
 accounts exist). The "Powered by" credit is `poweredBy` in the same file.
+
+The logos are the brand-coloured `i-facebook`, `i-instagram`, `i-youtube` and `i-whatsapp` symbols in
+`src/assets/icons.svg`.
+
+**Speed.** Each page carries its own styles and only the icons it uses, fonts are served from
+`src/assets/fonts/`, and every photo has a smaller AVIF version, made by `npm run images` and offered by the build
+automatically. The build also adds a `?v=` hash to photos, styles and scripts so `vercel.json` can let browsers keep them for a
+year. On another host, set the same `Cache-Control` rules. The Google map and the later slideshow
+photos load only when needed.
+
+**Office hours.** The wording is `hours` in `src/data/site.json`. The "Open now" line on the contact
+page uses `officeHours` next to it (days 0 to 6 from Sunday, 24-hour times), so change both together.
+It does not know about holidays.
+
+**Journey sections.** "How we teach" (about) and the contact steps use `components/journey.css` with
+`modules/journey.js`. Each stop's icon gesture is set by `journey__disc--wave`, `--write`, `--raise`,
+`--care`, `--shake` or `--cheer`. The stage picker on the academics page is `components/tabs.css`.
 
 **Home page slideshow.** The campus photos behind the home page message are the
 `hero__slide` images at the top of `src/pages/index.html`; add, remove or reorder them there.

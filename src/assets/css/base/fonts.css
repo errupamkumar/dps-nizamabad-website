@@ -1,0 +1,51 @@
+/* Self-hosted Latin fonts, so no page waits for another website. Licences: assets/fonts/OFL-*.txt.
+   Files are cached for a year: give a replacement a new file name. */
+/* Stand-ins from the visitor's device, scaled to the same width, so text does not jump when the real fonts arrive */
+@font-face {
+  font-family: "Mukta Fallback";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 93%;
+}
+
+@font-face {
+  font-family: "Source Serif Fallback";
+  font-weight: 600 800;
+  src: local("Georgia Bold"), local("Noto Serif Bold");
+  size-adjust: 87.5%;
+}
+
+/* Three Mukta files cover five weights: each extra file is 21 KB on a first visit */
+@font-face {
+  font-family: "Mukta";
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../fonts/mukta-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Mukta";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/mukta-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Mukta";
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("../fonts/mukta-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/source-serif-4-600-800.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kaushan Script";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/kaushan-script-400.woff2") format("woff2");
+}

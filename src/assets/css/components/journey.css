@@ -1,0 +1,224 @@
+/* A journey: steps joined by a road, with a gesture icon at each stop.
+   Default is a vertical road. .journey--road becomes a winding road with a bus on wide screens.
+   Without JS every stop is lit; modules/journey.js lights them in turn (.is-live / .is-on). */
+.journey__steps {
+  counter-reset: stop;
+}
+
+.journey__step {
+  --disc: 3.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--disc) minmax(0, 1fr);
+  column-gap: var(--s-4);
+  counter-increment: stop;
+}
+
+.journey__step:not(:last-child) {
+  padding-bottom: var(--s-6);
+}
+
+/* Road between stops: dark tarmac, yellow centre line */
+.journey__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--disc) / 2);
+  bottom: calc(var(--disc) / -2);
+  left: calc(var(--disc) / 2 - 0.4rem);
+  width: 0.8rem;
+  background:
+    repeating-linear-gradient(180deg, var(--yellow-400) 0 0.6rem, transparent 0.6rem 1.2rem) center / 2px 100% no-repeat,
+    var(--green-800);
+}
+
+.journey__disc {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  background: var(--yellow-400);
+  color: var(--green-800);
+  box-shadow: 0 0 0 5px var(--paper);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.journey__disc .icon {
+  width: 50%;
+  height: 50%;
+}
+
+.journey__disc::after {
+  content: counter(stop);
+  position: absolute;
+  top: -0.3rem;
+  right: -0.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.journey__title {
+  font-size: var(--fs-lg);
+}
+
+.journey__body {
+  padding-top: var(--s-1);
+}
+
+.journey__body > p {
+  margin-top: var(--s-1);
+  color: var(--ink-soft);
+}
+
+.journey__road {
+  display: none;
+}
+
+.journey__loop {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  font-weight: 600;
+  color: var(--green-800);
+}
+
+.journey__loop .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* Stops the visitor has not reached yet */
+.is-live .journey__step:not(.is-on) .journey__disc {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+/* Each icon makes its own gesture, once, when its stop lights up */
+.is-live .is-on .journey__disc .icon {
+  animation-duration: 1s;
+  animation-delay: 0.15s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.journey__disc--wave .icon,
+.journey__disc--raise .icon {
+  transform-origin: 50% 90%;
+}
+
+.is-live .is-on .journey__disc--wave .icon { animation-name: gesture-wave; }
+.is-live .is-on .journey__disc--raise .icon { animation-name: gesture-raise; }
+.is-live .is-on .journey__disc--write .icon { animation-name: gesture-write; }
+.is-live .is-on .journey__disc--care .icon { animation-name: gesture-care; }
+.is-live .is-on .journey__disc--shake .icon { animation-name: gesture-shake; }
+.is-live .is-on .journey__disc--cheer .icon { animation-name: gesture-cheer; }
+
+@keyframes gesture-wave {
+  20%, 60% { transform: rotate(18deg); }
+  40%, 80% { transform: rotate(-14deg); }
+}
+
+@keyframes gesture-raise {
+  0% { transform: translateY(45%) scale(0.8); }
+  55% { transform: translateY(-14%) scale(1.05); }
+}
+
+@keyframes gesture-write {
+  20% { transform: translate(-10%, 6%) rotate(-8deg); }
+  40% { transform: translate(6%, 2%) rotate(6deg); }
+  60% { transform: translate(-4%, 8%) rotate(-8deg); }
+  80% { transform: translate(10%, 4%) rotate(4deg); }
+}
+
+@keyframes gesture-care {
+  30%, 70% { transform: scale(1.18); }
+  50% { transform: scale(1); }
+}
+
+@keyframes gesture-shake {
+  20%, 60% { transform: translateY(-10%); }
+  40%, 80% { transform: translateY(10%); }
+}
+
+@keyframes gesture-cheer {
+  0% { transform: rotate(35deg) scale(0.8); }
+  55% { transform: rotate(-14deg) scale(1.15); }
+}
+
+@media (min-width: 60em) {
+  .journey--road {
+    container-type: inline-size;
+    position: relative;
+  }
+
+  .journey--road .journey__road {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .journey__tarmac {
+    fill: none;
+    stroke: var(--green-800);
+    stroke-width: 30;
+    stroke-linecap: round;
+  }
+
+  .journey__line {
+    fill: none;
+    stroke: var(--yellow-400);
+    stroke-width: 3;
+    stroke-dasharray: 16 14;
+  }
+
+  .journey--road .journey__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* --stop is the road's height at this stop, in the SVG's 1200-unit space */
+  .journey--road .journey__step {
+    --disc: 5.25rem;
+    --stop: 62;
+    display: block;
+    padding: calc(190 / 1200 * 100cqw + var(--s-4)) var(--s-4) 0;
+    text-align: center;
+  }
+
+  .journey--road .journey__step:nth-child(even) {
+    --stop: 132;
+  }
+
+  .journey--road .journey__body > p {
+    margin-top: var(--s-2);
+  }
+
+  .journey--road .journey__step::before {
+    display: none;
+  }
+
+  .journey--road .journey__disc {
+    position: absolute;
+    top: calc(var(--stop) / 1200 * 100cqw - var(--disc) / 2);
+    left: calc(50% - var(--disc) / 2);
+  }
+
+  .journey--road .journey__loop {
+    justify-content: center;
+  }
+}

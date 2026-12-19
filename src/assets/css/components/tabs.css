@@ -1,35 +1,93 @@
-/* Accessible tabs. Without JS every panel shows, stacked. */
-.tabs__list {
+/* Accessible tabs, drawn as stops on a road. Without JS every panel shows, stacked.
+   modules/tabs.js sets --stage (0-based) on the module root; the bus drives to it. */
+.stage-road {
   display: none;
 }
 
-.js .tabs__list {
-  display: flex;
-  gap: var(--s-2);
-  overflow-x: auto;
-  scrollbar-width: thin;
-  padding-bottom: var(--s-1);
-  border-bottom: 2px solid var(--line);
+.js .stage-road {
+  --disc: 3.5rem;
+  --lane: 3.75rem;
+  display: block;
+  position: relative;
+}
+
+.tabs__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stage-road__track {
+  position: absolute;
+  top: calc(var(--disc) + var(--lane) - 0.875rem);
+  left: 0;
+  right: 0;
+  height: 0.875rem;
+  border-radius: 1rem;
+  background:
+    repeating-linear-gradient(90deg, var(--paper) 0 0.75rem, transparent 0.75rem 1.5rem) center / 100% 2px no-repeat,
+    var(--sky-200);
+}
+
+/* The part of the road already travelled */
+.stage-road__track::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc((var(--stage, 0) + 0.5) * 25%);
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(90deg, var(--yellow-400) 0 0.75rem, transparent 0.75rem 1.5rem) left center / 100% 2px no-repeat,
+    var(--green-800);
+  transition: width 0.7s var(--ease-out);
+}
+
+.stage-road__bus {
+  position: absolute;
+  bottom: 0.25rem;
+  left: calc((var(--stage, 0) + 0.5) * 25%);
+  width: 4rem;
+  transform: translateX(-50%) scaleX(var(--facing, 1));
+  transition: left 0.7s var(--ease-out);
 }
 
 .tabs__tab {
-  flex: none;
-  padding: var(--s-3) var(--s-4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--lane) + var(--s-3));
+  padding: 0 var(--s-1) var(--s-3);
   border: 0;
-  border-bottom: 4px solid transparent;
-  margin-bottom: -3px;
   background: none;
   color: var(--ink-soft);
   font-weight: 700;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   line-height: 1.25;
-  text-align: left;
+  text-align: center;
 }
 
-.tabs__tab small {
+.tabs__disc {
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--green-700);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tabs__disc .icon {
+  width: 48%;
+  height: 48%;
+}
+
+.tabs__label small {
   display: block;
+  margin-top: var(--s-1);
   font-weight: 500;
-  font-size: var(--fs-xs);
+  font-size: 0.8125rem;
   color: var(--ink-faint);
 }
 
@@ -37,23 +95,46 @@
   color: var(--green-700);
 }
 
+.tabs__tab:hover .tabs__disc {
+  border-color: var(--green-700);
+}
+
+.tabs__tab:focus-visible {
+  border-radius: var(--radius);
+}
+
 .tabs__tab[aria-selected="true"] {
   color: var(--green-800);
-  border-bottom-color: var(--yellow-400);
+}
+
+.tabs__tab[aria-selected="true"] .tabs__disc {
+  background: var(--yellow-400);
+  border-color: var(--yellow-400);
+  color: var(--green-800);
+}
+
+@media (min-width: 48em) {
+  .js .stage-road {
+    --disc: 4.75rem;
+  }
+
+  .stage-road__bus {
+    width: 5rem;
+  }
+
+  .tabs__tab {
+    font-size: var(--fs-base);
+  }
+
+  .tabs__label small {
+    font-size: var(--fs-sm);
+  }
 }
 
 .tabs__panel {
-  padding-top: var(--s-7);
+  padding-top: var(--s-6);
 }
 
 .js .tabs__panel[hidden] {
   display: none;
-}
-
-.tabs__panel + .tabs__panel {
-  border-top: 1px solid var(--line);
-}
-
-.js .tabs__panel + .tabs__panel {
-  border-top: 0;
 }

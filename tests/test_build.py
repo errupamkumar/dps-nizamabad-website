@@ -150,3 +150,35 @@ def test_page_weight_budget(built_site):
     for img in (built_site / "assets/img").iterdir():
         assert img.stat().st_size < 300 * 1024, f"{img.name} is {img.stat().st_size // 1024} KB"
     assert (built_site / "assets/css/main.css").stat().st_size < 60 * 1024
+
+
+@pytest.mark.parametrize("name", ALL_PAGES)
+def test_assets_are_versioned_for_long_caching(built_site, name):
+    """vercel.json caches ?v= URLs for a year, so every photo, style and script must carry its hash."""
+    doc = parse(built_site, name)
+    for tag, attrs in doc.tags:
+        for key in ("src", "srcset", "href", "data-full"):
+            for url in (attrs.get(key) or "").split(", "):
+                if re.search(r"assets/(img|css|js)/", url) and not url.startswith("http"):
+                    assert "?v=" in url, f"{name}: {url} has no version"
+    main_js = (built_site / "assets/js/main.js").read_text(encoding="utf-8")
+    assert len(re.findall(r"modules/[\w-]+\.js\?v=", main_js)) == main_js.count("import('./modules/")
+
+
+@pytest.mark.parametrize("name", ALL_PAGES)
+def test_pages_carry_only_the_icons_they_use(built_site, name):
+    html = (built_site / name).read_text(encoding="utf-8")
+    used = set(re.findall(r'<use href="#i-([\w-]+)"', html))
+    present = set(re.findall(r'<symbol id="i-([\w-]+)"', html))
+    assert used <= present, f"{name}: missing icons {used - present}"
+    form_icons = {"alert", "check", "chat", "mail", "send", "whatsapp"}  # added by enquiry-form.js
+    assert present - used <= form_icons, f"{name}: unused icons {present - used - form_icons}"
+
+
+def test_every_photo_is_offered_as_avif(built_site):
+    for webp in (built_site / "assets/img").glob("*.webp"):
+        if not webp.name.startswith(("logo", "admissions-poster")):
+            assert webp.with_suffix(".avif").exists(), f"{webp.name} has no AVIF: run npm run images"
+    html = (built_site / "campus-life.html").read_text(encoding="utf-8")
+    assert html.count('<source type="image/avif"') == 16  # page hero and 15 gallery photos
+    assert "<picture><source" not in html[html.index('class="lightbox__figure"'):].split("</dialog>")[0]

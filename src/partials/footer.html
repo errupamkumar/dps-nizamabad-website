@@ -1,25 +1,4 @@
 <footer class="site-footer">
-  <div class="contact-strip">
-    <ul class="container contact-strip__list" role="list">
-      <li>
-        <span class="contact-strip__icon">{{icon:map-pin}}</span>
-        <a href="{{site.mapUrl}}" target="_blank" rel="noopener">{{site.city}}, {{site.state}}<span class="visually-hidden"> (map, opens in a new tab)</span></a>
-      </li>
-      <li>
-        <span class="contact-strip__icon">{{icon:phone}}</span>
-        <span><a href="tel:{{site.phone1Href}}">{{site.phone1}}</a> / <a href="tel:{{site.phone2Href}}">{{site.phone2}}</a></span>
-      </li>
-      <li>
-        <span class="contact-strip__icon">{{icon:mail}}</span>
-        <a href="mailto:{{site.email}}">{{site.email}}</a>
-      </li>
-      <li>
-        <span class="contact-strip__icon">{{icon:globe}}</span>
-        <a href="{{site.url}}/">{{site.domain}}</a>
-      </li>
-    </ul>
-  </div>
-
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <img class="site-footer__logo" src="{{root}}assets/img/logo-200.webp" width="200" height="175" alt="D.P.S.E crest" loading="lazy">
@@ -27,9 +6,9 @@
       <p class="site-footer__aegis">{{site.aegis}} ({{site.org}})</p>
       <p class="site-footer__motto">{{site.motto}}</p>
       <ul class="social" role="list" aria-label="Follow the school">
-        <li><a class="social__link social__link--facebook" href="{{site.social.facebook}}" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)">{{icon:facebook}}</a></li>
-        <li><a class="social__link social__link--instagram" href="{{site.social.instagram}}" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">{{icon:instagram}}</a></li>
-        <li><a class="social__link social__link--youtube" href="{{site.social.youtube}}" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)">{{icon:youtube}}</a></li>
+        <li><a class="social__link" href="{{site.social.facebook}}" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)">{{icon:facebook}}</a></li>
+        <li><a class="social__link" href="{{site.social.instagram}}" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">{{icon:instagram}}</a></li>
+        <li><a class="social__link" href="{{site.social.youtube}}" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)">{{icon:youtube}}</a></li>
       </ul>
     </div>
 

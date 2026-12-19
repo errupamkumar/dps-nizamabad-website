@@ -9,7 +9,7 @@ from playwright.sync_api import expect
 
 from conftest import PAGES, VIEWPORTS, scroll_through
 
-EXTERNAL_OK = ("fonts.googleapis.com", "fonts.gstatic.com", "google.com/maps", "maps.google")
+EXTERNAL_OK = ("google.com/maps", "maps.google")
 
 
 # ---------------------------------------------------------------- every page
@@ -23,7 +23,7 @@ def test_page_loads_cleanly(make_page, path, viewport):
     local_failures = [u for u in page.failed_requests if not any(x in u for x in EXTERNAL_OK)]
     assert local_failures == [], f"Failed requests on {path}: {local_failures}"
     broken = page.evaluate(
-        "[...document.images].filter(i => !i.closest('dialog:not([open])')).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.currentSrc || i.src)"
+        "[...document.images].filter(i => !i.closest('dialog:not([open])') && !i.matches('.hero__slide:not(.is-active, .is-ready)')).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.currentSrc || i.src)"
     )
     assert broken == [], f"Images failed to load on {path}: {broken}"
 
@@ -524,7 +524,10 @@ def test_photo_band_text_readable_over_photo(make_page):
 
 def test_contact_map_points_to_campus(make_page):
     page = make_page("contact.html")
-    src = page.locator(".location__map iframe").get_attribute("src")
+    frame = page.locator(".location__map iframe")
+    frame.scroll_into_view_if_needed()
+    expect(frame).to_have_attribute("src", re.compile("google"))
+    src = frame.get_attribute("src")
     assert "18.631877899169922" in src and "78.17317199707031" in src and "output=embed" in src
     directions = page.locator(".find-us").get_by_role("link", name=re.compile("Get directions"))
     assert "destination=18.631877899169922" in directions.get_attribute("href")
@@ -536,7 +539,7 @@ def test_home_shows_campus_map(make_page):
     frame = page.locator(".location__map iframe")
     frame.scroll_into_view_if_needed()
     expect(frame).to_be_visible()
-    assert "18.631877899169922" in frame.get_attribute("src")
+    expect(frame).to_have_attribute("src", re.compile("18.631877899169922"))
     assert frame.bounding_box()["height"] >= 300
 
 
@@ -574,3 +577,101 @@ def test_corner_button_does_not_cover_slideshow_controls(make_page, viewport):
         overlap = not (box["x"] + box["width"] <= launcher["x"] or launcher["x"] + launcher["width"] <= box["x"]
                        or box["y"] + box["height"] <= launcher["y"] or launcher["y"] + launcher["height"] <= box["y"])
         assert not overlap, "the Admissions button covers a slideshow control"
+
+
+# ---------------------------------------------------------------- journeys, contact steps, brand logos
+
+def test_footer_has_brand_logos_and_no_contact_strip(make_page):
+    page = make_page("contact.html")  # the one page that shows all four logos
+    expect(page.locator(".contact-strip")).to_have_count(0)
+    for name, colour in {"facebook": "#0866ff", "instagram": "#ig-gradient", "youtube": "#f00", "whatsapp": "#25d366"}.items():
+        assert colour in page.locator(f"#i-{name}").evaluate("e => e.innerHTML"), f"{name} logo lost its brand colour"
+
+
+def test_teaching_journey_lights_up_on_scroll(make_page):
+    page = make_page("about.html", reduced_motion=False)
+    journey = page.locator(".journey")
+    expect(journey.locator(".journey__step")).to_have_count(4)
+    expect(journey.locator(".is-on")).to_have_count(0)
+    start = page.locator("[data-bus]").get_attribute("transform")
+    journey.evaluate("e => window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 150, behavior: 'instant' })")
+    expect(journey.locator(".is-on")).to_have_count(4)
+    assert page.locator("[data-bus]").get_attribute("transform") != start, "the bus moved"
+
+
+def test_teaching_journey_is_complete_with_reduced_motion(make_page):
+    page = make_page("about.html")
+    expect(page.locator(".journey.is-live")).to_have_count(0)
+
+
+def test_next_stop_link_opens_stage_and_keeps_focus(make_page):
+    page = make_page("academics.html")
+    page.locator("#pre-primary .stage__next").click()
+    expect(page.locator("#primary")).to_be_visible()
+    expect(page.locator("#pre-primary")).to_be_hidden()
+    expect(page.locator("#tab-primary")).to_be_focused()
+    assert page.url.endswith("#primary")
+
+
+@pytest.mark.parametrize("now,expected", [
+    ("2026-12-21T04:30:00Z", "Open now, until 4:00 pm"),             # Monday 10:00 in India
+    ("2026-12-21T03:00:00Z", "Closed now, opens today at 9:00 am"),  # Monday 08:30
+    ("2026-12-21T10:30:00Z", "Closed now, opens tomorrow at 9:00 am"),  # Monday 16:00
+    ("2026-12-19T12:00:00Z", "Closed now, opens on Monday at 9:00 am"),  # Saturday 17:30
+])
+def test_office_status_uses_school_time(browser, base_url, now, expected):
+    ctx = browser.new_context(timezone_id="America/New_York")
+    page = ctx.new_page()
+    page.clock.set_fixed_time(now)
+    page.goto(f"{base_url}/contact.html", wait_until="domcontentloaded")
+    expect(page.locator("[data-hours]")).to_have_text(expected)
+    ctx.close()
+
+
+def test_copy_email_button(make_page):
+    page = make_page("contact.html")
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    button = page.locator("[data-copy]")
+    button.click()
+    expect(button).to_have_text("Copied")
+    assert page.evaluate("navigator.clipboard.readText()") == "admissions@dpsnizamabad.edu.in"
+
+
+# ---------------------------------------------------------------- speed
+
+@pytest.mark.parametrize("path", PAGES)
+def test_first_view_is_light_and_first_party(browser, base_url, path):
+    """Opening a page must not wait on other websites or download what is not needed yet."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+    page = ctx.new_page()
+    page.add_init_script("window.DPS_DISABLE_PROMO = true")
+    sizes = {}
+    page.on("response", lambda r: sizes.__setitem__(r.url, int(r.headers.get("content-length") or 0) or len(r.body())))
+    page.goto(f"{base_url}/{path}", wait_until="networkidle")
+    outside = [u for u in sizes if not u.startswith(base_url)]
+    assert outside == [], f"{path} waits for other sites: {outside}"
+    total = sum(sizes.values()) // 1024
+    ctx.close()
+    assert total < 750, f"{path} downloads {total} KB (uncompressed) before any scrolling"
+
+
+def test_slideshow_fetches_photos_as_needed(make_page):
+    page = make_page("index.html")  # reduced motion: paused
+    fetched = "performance.getEntriesByType('resource').filter(e => /campus-(atrium|field|walkway|entrance|grounds)/.test(e.name)).length"
+    assert page.evaluate(fetched) == 1
+    page.locator(".hero__dot").nth(2).click()
+    expect(page.locator(".hero__slide.is-active")).to_have_attribute("data-label", "The tree-lined walkway")
+    assert page.evaluate(fetched) == 2
+
+
+def test_every_icon_added_by_the_form_exists(make_page):
+    """The build drops unused icons, so the ones the form adds later must survive."""
+    page = make_page("admissions.html")
+    form = page.locator("form#enquiry")
+    fill_valid(form)
+    form.locator("[data-submit]").click()
+    result = form.locator("[data-result]")
+    expect(result).to_be_visible()
+    assert result.locator("use").count() >= 2
+    for use in result.locator("use").all():
+        assert page.locator(use.get_attribute("href")).count() == 1, f"missing icon {use.get_attribute('href')}"

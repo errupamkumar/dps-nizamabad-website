@@ -14,11 +14,16 @@
       <p class="section__lead">What your child will learn, how lessons work, and how progress is checked.</p>
     </div>
 
-    <div class="tabs__list" role="tablist" aria-label="School stages">
-      <button class="tabs__tab" type="button" role="tab" id="tab-pre-primary" aria-controls="pre-primary" aria-selected="true">Pre-primary<small>Nursery to UKG</small></button>
-      <button class="tabs__tab" type="button" role="tab" id="tab-primary" aria-controls="primary" aria-selected="false" tabindex="-1">Primary<small>Grades I to V</small></button>
-      <button class="tabs__tab" type="button" role="tab" id="tab-middle" aria-controls="middle" aria-selected="false" tabindex="-1">Middle<small>Grades VI to VIII</small></button>
-      <button class="tabs__tab" type="button" role="tab" id="tab-secondary" aria-controls="secondary" aria-selected="false" tabindex="-1">Secondary and senior secondary<small>Grades IX to XII</small></button>
+    <div class="stage-road">
+      <div class="stage-road__track" aria-hidden="true">
+        <svg class="stage-road__bus" viewBox="0 0 64 38" focusable="false"><use href="#i-bus-side"></use></svg>
+      </div>
+      <div class="tabs__list" role="tablist" aria-label="School stages">
+        <button class="tabs__tab" type="button" role="tab" id="tab-pre-primary" aria-controls="pre-primary" aria-selected="true"><span class="tabs__disc">{{icon:blocks}}</span><span class="tabs__label">Pre-primary<small>Nursery to UKG</small></span></button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-primary" aria-controls="primary" aria-selected="false" tabindex="-1"><span class="tabs__disc">{{icon:book}}</span><span class="tabs__label">Primary<small>Grades I to V</small></span></button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-middle" aria-controls="middle" aria-selected="false" tabindex="-1"><span class="tabs__disc">{{icon:flask}}</span><span class="tabs__label">Middle<small>Grades VI to VIII</small></span></button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-secondary" aria-controls="secondary" aria-selected="false" tabindex="-1"><span class="tabs__disc">{{icon:graduation}}</span><span class="tabs__label">Secondary and senior secondary<small>Grades IX to XII</small></span></button>
+      </div>
     </div>
 
     <div class="tabs__panel" role="tabpanel" id="pre-primary" aria-labelledby="tab-pre-primary" tabindex="0">
@@ -37,7 +42,7 @@
         </div>
         <div class="stage__lists">
           <div class="stage__box">
-            <h4>What children learn</h4>
+            <h4>{{icon:book}}<span>What children learn</span></h4>
             <ul class="check-list" role="list">
               <li>{{icon:check}}<span>Early literacy through phonics, picture books and rhymes</span></li>
               <li>{{icon:check}}<span>Number sense with counting, sorting and pattern games</span></li>
@@ -46,11 +51,12 @@
             </ul>
           </div>
           <div class="stage__box">
-            <h4>How progress is checked</h4>
+            <h4>{{icon:thumbs-up}}<span>How progress is checked</span></h4>
             <p>No exams. Teachers observe each child and keep a portfolio of their work, shared with parents each term.</p>
           </div>
         </div>
       </div>
+      <a class="stage__next" href="#primary"><span><small>Next stop</small>Primary, Grades I to V</span>{{icon:chevron-right}}</a>
     </div>
 
     <div class="tabs__panel" role="tabpanel" id="primary" aria-labelledby="tab-primary" tabindex="0">
@@ -68,7 +74,7 @@
         </div>
         <div class="stage__lists">
           <div class="stage__box">
-            <h4>Subjects</h4>
+            <h4>{{icon:book}}<span>Subjects</span></h4>
             <ul class="check-list" role="list">
               <li>{{icon:check}}<span>English, Hindi and Telugu</span></li>
               <li>{{icon:check}}<span>Mathematics and Environmental Studies</span></li>
@@ -77,11 +83,12 @@
             </ul>
           </div>
           <div class="stage__box">
-            <h4>How progress is checked</h4>
+            <h4>{{icon:thumbs-up}}<span>How progress is checked</span></h4>
             <p>Short, regular class assessments and project work, with a report card and a parent-teacher meeting each term.</p>
           </div>
         </div>
       </div>
+      <a class="stage__next" href="#middle"><span><small>Next stop</small>Middle, Grades VI to VIII</span>{{icon:chevron-right}}</a>
     </div>
 
     <div class="tabs__panel" role="tabpanel" id="middle" aria-labelledby="tab-middle" tabindex="0">
@@ -99,7 +106,7 @@
         </div>
         <div class="stage__lists">
           <div class="stage__box">
-            <h4>Subjects</h4>
+            <h4>{{icon:book}}<span>Subjects</span></h4>
             <ul class="check-list" role="list">
               <li>{{icon:check}}<span>English, second and third languages</span></li>
               <li>{{icon:check}}<span>Mathematics, Science and Social Science</span></li>
@@ -108,11 +115,12 @@
             </ul>
           </div>
           <div class="stage__box">
-            <h4>How progress is checked</h4>
+            <h4>{{icon:thumbs-up}}<span>How progress is checked</span></h4>
             <p>Periodic tests, lab and project work, and term examinations, so students learn to prepare steadily.</p>
           </div>
         </div>
       </div>
+      <a class="stage__next" href="#secondary"><span><small>Next stop</small>Secondary, Grades IX to XII</span>{{icon:chevron-right}}</a>
     </div>
 
     <div class="tabs__panel" role="tabpanel" id="secondary" aria-labelledby="tab-secondary" tabindex="0">
@@ -131,7 +139,7 @@
         </div>
         <div class="stage__lists">
           <div class="stage__box">
-            <h4>Streams in Grades XI and XII</h4>
+            <h4>{{icon:compass}}<span>Streams in Grades XI and XII</span></h4>
             <ul class="check-list" role="list">
               <li>{{icon:check}}<span>Science, with Mathematics or Biology</span></li>
               <li>{{icon:check}}<span>Commerce</span></li>
@@ -139,11 +147,12 @@
             </ul>
           </div>
           <div class="stage__box">
-            <h4>Support for students</h4>
+            <h4>{{icon:hand-heart}}<span>Support for students</span></h4>
             <p>Board exam preparation, career counselling, and guidance on college applications and entrance tests.</p>
           </div>
         </div>
       </div>
+      <a class="stage__next" href="admissions.html"><span><small>Next stop</small>How to apply</span>{{icon:chevron-right}}</a>
     </div>
 
     <p class="note mt-7">{{icon:alert}}<span>Subjects, streams and the board of affiliation will be confirmed in the 2027–28 prospectus. The admissions office can answer questions about any stage.</span></p>

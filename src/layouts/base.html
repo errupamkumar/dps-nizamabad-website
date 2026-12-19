@@ -26,11 +26,12 @@
   <link rel="apple-touch-icon" href="{{root}}apple-touch-icon.png">
   <link rel="manifest" href="{{root}}site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Mukta:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&display=swap">
-  <link rel="stylesheet" href="{{asset:css/main.css}}">
+  <style>{{inlinecss}}</style>
   <script type="module" src="{{asset:js/main.js}}"></script>
+  {{modulepreload}}
+  <script type="speculationrules">
+  { "prefetch": [{ "where": { "href_matches": "/*.html" }, "eagerness": "moderate" }] }
+  </script>
 
   <script type="application/ld+json">
   {

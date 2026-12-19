@@ -37,7 +37,13 @@ export default function heroSlides(root) {
 
   function preload(index) {
     const img = slides[index];
+    img.classList.add('is-ready');
     if (img.loading === 'lazy') img.loading = 'eager';
+  }
+
+  // The next photo is only fetched while the show is playing, and after the page itself has loaded
+  function preloadNext() {
+    if (!paused) preload((current + 1) % slides.length);
   }
 
   function show(index) {
@@ -49,7 +55,7 @@ export default function heroSlides(root) {
       current = next;
       img.classList.add('is-active');
       dots[current].setAttribute('aria-current', 'true');
-      preload((current + 1) % slides.length);
+      preloadNext();
     };
     preload(next);
     // Never fade to a blank frame: wait for the next photo if it is still downloading
@@ -85,6 +91,7 @@ export default function heroSlides(root) {
 
   dots[current].setAttribute('aria-current', 'true');
   controls.hidden = false;
-  preload((current + 1) % slides.length);
   setPaused(paused);
+  if (document.readyState === 'complete') preloadNext();
+  else window.addEventListener('load', preloadNext, { once: true });
 }

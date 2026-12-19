@@ -77,29 +77,49 @@
 </section>
 
 <section class="section" aria-labelledby="approach-title">
-  <div class="container grid-2">
-    <div>
+  <div class="container">
+    <div class="section__head">
       <h2 class="section__title" id="approach-title">How we teach, step by step</h2>
       <p class="section__lead">The same cycle runs through every class, every term.</p>
     </div>
-    <ol class="steps" role="list">
-      <li class="steps__item">
-        <h3 class="steps__title">Understand each child</h3>
-        <p>Teachers begin with a gentle look at what every child already knows, and how they like to learn.</p>
-      </li>
-      <li class="steps__item">
-        <h3 class="steps__title">Plan the learning</h3>
-        <p>Lessons are planned around clear goals, with activities, projects and smart-class resources that suit the group.</p>
-      </li>
-      <li class="steps__item">
-        <h3 class="steps__title">Teach and engage</h3>
-        <p>Children learn by doing: discussing, experimenting, building and presenting, not only by listening.</p>
-      </li>
-      <li class="steps__item">
-        <h3 class="steps__title">Review and support</h3>
-        <p>Regular, low-pressure checks show what has stuck. Extra help or extra challenge follows, and parents are kept informed.</p>
-      </li>
-    </ol>
+    <div class="journey journey--road" data-module="journey">
+      <svg class="journey__road" viewBox="0 0 1200 190" aria-hidden="true" focusable="false">
+        <path class="journey__tarmac" d="M0 122 C50 122 90 62 150 62 S350 132 450 132 S650 62 750 62 S950 132 1050 132 S1150 116 1200 98"/>
+        <path class="journey__line" data-road d="M0 122 C50 122 90 62 150 62 S350 132 450 132 S650 62 750 62 S950 132 1050 132 S1150 116 1200 98"/>
+        <g data-bus transform="translate(1146 118) rotate(-16)"><use href="#i-bus-side" x="-39" y="-42" width="78" height="46"></use></g>
+      </svg>
+      <ol class="journey__steps" role="list">
+        <li class="journey__step">
+          <span class="journey__disc journey__disc--care">{{icon:hand-heart}}</span>
+          <div class="journey__body">
+            <h3 class="journey__title">Understand each child</h3>
+            <p>Teachers begin with a gentle look at what every child already knows, and how they like to learn.</p>
+          </div>
+        </li>
+        <li class="journey__step">
+          <span class="journey__disc journey__disc--write">{{icon:pencil}}</span>
+          <div class="journey__body">
+            <h3 class="journey__title">Plan the learning</h3>
+            <p>Lessons are planned around clear goals, with activities, projects and smart-class resources that suit the group.</p>
+          </div>
+        </li>
+        <li class="journey__step">
+          <span class="journey__disc journey__disc--raise">{{icon:hand}}</span>
+          <div class="journey__body">
+            <h3 class="journey__title">Teach and engage</h3>
+            <p>Children learn by doing: discussing, experimenting, building and presenting, not only by listening.</p>
+          </div>
+        </li>
+        <li class="journey__step">
+          <span class="journey__disc journey__disc--cheer">{{icon:thumbs-up}}</span>
+          <div class="journey__body">
+            <h3 class="journey__title">Review and support</h3>
+            <p>Regular, low-pressure checks show what has stuck. Extra help or extra challenge follows, and parents are kept informed.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="journey__loop">{{icon:repeat}}<span>Then the cycle starts again, one step further on.</span></p>
+    </div>
   </div>
 </section>
 

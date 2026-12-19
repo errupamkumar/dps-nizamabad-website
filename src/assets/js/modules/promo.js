@@ -15,8 +15,10 @@ export default function initPromo(dialog) {
 
   const launcher = document.querySelector('[data-promo-open]');
   const poster = dialog.querySelector('.promo__poster');
-  // Fetch the poster now so the pop-up never opens on an empty frame
-  if (poster) poster.loading = 'eager';
+  // Fetch the poster once the page itself has loaded, so it never slows the page down
+  const fetchPoster = () => { if (poster) poster.loading = 'eager'; };
+  if (document.readyState === 'complete') fetchPoster();
+  else window.addEventListener('load', fetchPoster, { once: true });
 
   const open = () => {
     if (dialog.open) return;
@@ -38,9 +40,17 @@ export default function initPromo(dialog) {
 
   if (window.DPS_DISABLE_PROMO) return;
 
-  window.setTimeout(() => {
+  const openWhenFree = () => {
     // Do not interrupt someone already using a dialog or the mobile menu
     if (document.querySelector('dialog[open], .site-header.is-open')) return;
     open();
+  };
+  window.setTimeout(() => {
+    // Never open on an empty frame: on a slow connection, wait for the poster
+    if (!poster || poster.complete) openWhenFree();
+    else {
+      poster.addEventListener('load', openWhenFree, { once: true });
+      poster.addEventListener('error', openWhenFree, { once: true });
+    }
   }, DELAY_MS);
 }

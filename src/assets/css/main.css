@@ -4,6 +4,7 @@
  * Add a new component: create components/<name>.css and import it below.
  */
 @import url("settings/tokens.css");
+@import url("base/fonts.css");
 @import url("base/reset.css");
 @import url("base/typography.css");
 @import url("base/utilities.css");
@@ -17,6 +18,7 @@
 @import url("components/ribbon.css");
 @import url("components/page-hero.css");
 @import url("components/steps.css");
+@import url("components/journey.css");
 @import url("components/tabs.css");
 @import url("components/accordion.css");
 @import url("components/form.css");

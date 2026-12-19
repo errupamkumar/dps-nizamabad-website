@@ -11,45 +11,60 @@
   <div class="container contact-grid">
     <div>
       <h2 class="section__title" id="contact-title">Reach the admissions office</h2>
-      <ul class="contact-list mt-6" role="list">
-        <li>
-          <span class="contact-list__icon">{{icon:phone}}</span>
-          <div>
-            <h3>Phone</h3>
-            <p><a href="tel:{{site.phone1Href}}">{{site.phone1}}</a></p>
-            <p><a href="tel:{{site.phone2Href}}">{{site.phone2}}</a></p>
+      <p class="section__lead">From first hello to a walk around the campus, in three easy steps.</p>
+      <ol class="journey journey__steps mt-7" role="list" data-module="journey contact">
+        <li class="journey__step">
+          <span class="journey__disc journey__disc--wave">{{icon:hand}}</span>
+          <div class="journey__body">
+            <h3 class="journey__title">Say hello</h3>
+            <p>Call or message us with your first questions.</p>
+            <div class="reach">
+              <div class="reach__tile">
+                <h4>{{icon:phone}}Phone</h4>
+                <a href="tel:{{site.phone1Href}}">{{site.phone1}}</a>
+                <a href="tel:{{site.phone2Href}}">{{site.phone2}}</a>
+              </div>
+              <div class="reach__tile reach__tile--whatsapp">
+                <h4>{{icon:whatsapp}}WhatsApp</h4>
+                <a class="reach__cover" href="https://wa.me/{{site.whatsapp}}" target="_blank" rel="noopener">Message us on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+            </div>
           </div>
         </li>
-        <li>
-          <span class="contact-list__icon">{{icon:chat}}</span>
-          <div>
-            <h3>WhatsApp</h3>
-            <p><a href="https://wa.me/{{site.whatsapp}}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+        <li class="journey__step">
+          <span class="journey__disc journey__disc--write">{{icon:pencil}}</span>
+          <div class="journey__body">
+            <h3 class="journey__title">Send the details</h3>
+            <p>Tell us your child's age and class by email, or use the enquiry form on this page.</p>
+            <div class="reach">
+              <div class="reach__tile">
+                <h4>{{icon:mail}}Email</h4>
+                <a class="reach__email" href="mailto:{{site.email}}">{{site.email}}</a>
+                <button class="reach__copy" type="button" data-copy="{{site.email}}" hidden>{{icon:copy}}<span data-copy-label aria-live="polite">Copy email address</span></button>
+              </div>
+            </div>
           </div>
         </li>
-        <li>
-          <span class="contact-list__icon">{{icon:mail}}</span>
-          <div>
-            <h3>Email</h3>
-            <p><a href="mailto:{{site.email}}">{{site.email}}</a></p>
+        <li class="journey__step">
+          <span class="journey__disc journey__disc--shake">{{icon:handshake}}</span>
+          <div class="journey__body">
+            <h3 class="journey__title">Come and meet us</h3>
+            <p>Visit during office hours and we will show you around.</p>
+            <div class="reach">
+              <div class="reach__tile">
+                <h4>{{icon:map-pin}}Address</h4>
+                <p>{{site.address}}</p>
+                <a href="{{site.mapUrl}}" target="_blank" rel="noopener">View on Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+              <div class="reach__tile">
+                <h4>{{icon:clock}}Office hours</h4>
+                <p>{{site.hours}}</p>
+                <p class="reach__status" data-hours data-days="{{site.officeHours.days}}" data-open="{{site.officeHours.open}}" data-close="{{site.officeHours.close}}" hidden></p>
+              </div>
+            </div>
           </div>
         </li>
-        <li>
-          <span class="contact-list__icon">{{icon:map-pin}}</span>
-          <div>
-            <h3>Address</h3>
-            <p>{{site.address}}</p>
-            <p><a href="{{site.mapUrl}}" target="_blank" rel="noopener">View on Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-          </div>
-        </li>
-        <li>
-          <span class="contact-list__icon">{{icon:clock}}</span>
-          <div>
-            <h3>Office hours</h3>
-            <p>{{site.hours}}</p>
-          </div>
-        </li>
-      </ul>
+      </ol>
     </div>
 
     {{> enquiry-form id="contact-enquiry"}}

@@ -28,6 +28,11 @@
   transition: opacity 1.4s ease;
 }
 
+/* Photos not needed yet stay out of the layout, so the browser does not download them */
+.hero__slide:not(.is-active, .is-ready) {
+  display: none;
+}
+
 .hero__slide.is-active {
   opacity: 1;
 }

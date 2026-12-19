@@ -29,6 +29,11 @@ video {
   max-width: 100%;
 }
 
+/* The build wraps photos in <picture> to offer AVIF; it must not affect layout */
+picture {
+  display: contents;
+}
+
 img {
   height: auto;
 }
